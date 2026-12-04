@@ -1,0 +1,970 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+/* Hardware readiness and honest demo-state styling */
+.hardware-banner{display:flex;align-items:center;gap:13px;padding:14px 16px;margin:0 0 16px;border:1px solid rgba(245,158,11,.38);border-radius:14px;background:linear-gradient(110deg,rgba(245,158,11,.11),rgba(30,41,59,.24));}
+.hb-icon{width:38px;height:38px;flex:0 0 38px;display:grid;place-items:center;border-radius:11px;background:rgba(245,158,11,.16);color:#fbbf24;font:800 12px ui-monospace,monospace;letter-spacing:.04em}
+.hb-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:4px}.hb-copy strong{font-size:11px;letter-spacing:.12em;color:#fbbf24}.hb-copy span{font-size:12px;line-height:1.5;color:var(--mut)}
+.hb-pill{white-space:nowrap;border:1px solid rgba(245,158,11,.35);border-radius:999px;padding:5px 9px;color:#fbbf24;font-size:10px;font-weight:800;letter-spacing:.08em}
+@media(max-width:600px){.hardware-banner{align-items:flex-start;flex-wrap:wrap}.hb-pill{margin-left:51px}}
+
+
+/* SKYTHRON WOW visual polish — presentation only; scanner logic unchanged */
+:root{--wow-cyan:#35d9ff;--wow-blue:#367cff;--wow-glow:rgba(45,170,255,.24)}
+body{background-color:#020611;background-image:radial-gradient(ellipse at 15% 8%,rgba(20,95,190,.16),transparent 34%),radial-gradient(ellipse at 88% 24%,rgba(20,190,220,.10),transparent 30%),radial-gradient(1200px 650px at 55% -12%,#10264a,transparent 68%)}
+.hd{box-shadow:0 8px 34px rgba(0,0,0,.38),0 1px 0 rgba(65,180,255,.16)}
+.brand b{ text-shadow:0 0 18px rgba(53,217,255,.28) }
+.logo{filter:drop-shadow(0 0 9px rgba(53,217,255,.48));animation:skyLogoPulse 4s ease-in-out infinite}
+.panel{transition:transform .24s ease,border-color .24s ease,box-shadow .24s ease;background-image:linear-gradient(145deg,rgba(15,43,82,.84),rgba(3,11,28,.94));box-shadow:0 10px 28px rgba(0,0,0,.18),inset 0 1px 0 rgba(180,220,255,.045),0 0 22px rgba(25,110,220,.07)}
+@media(hover:hover){.panel:hover{transform:translateY(-2px);border-color:rgba(65,190,255,.52);box-shadow:0 14px 34px rgba(0,0,0,.28),0 0 25px rgba(30,145,255,.15),inset 0 1px 0 rgba(180,220,255,.07)}}
+.hero{isolation:isolate;border:1px solid rgba(55,165,255,.32);box-shadow:0 18px 50px rgba(0,0,0,.28),inset 0 0 80px rgba(20,100,230,.10)}
+#globe{z-index:0}
+.hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(112deg,transparent 0%,rgba(65,190,255,.025) 42%,rgba(65,190,255,.11) 50%,rgba(65,190,255,.025) 58%,transparent 100%);background-size:220% 100%;animation:skyScanSheen 9s linear infinite}
+.txt{z-index:2}.mcs{z-index:3}.alert{z-index:4}
+.txt h1{text-shadow:0 4px 24px rgba(0,0,0,.55)}
+.btn{position:relative;overflow:hidden;transition:transform .18s ease,filter .18s ease,box-shadow .18s ease;border:1px solid rgba(160,220,255,.18)}
+.btn::after{content:"";position:absolute;inset:0;transform:translateX(-130%);background:linear-gradient(105deg,transparent 25%,rgba(255,255,255,.22) 50%,transparent 75%);transition:transform .65s ease;pointer-events:none}
+@media(hover:hover){.btn:hover{transform:translateY(-2px);filter:brightness(1.12);box-shadow:0 0 28px rgba(30,167,255,.45)}.btn:hover::after{transform:translateX(130%)}}
+.k{background:linear-gradient(145deg,rgba(10,37,73,.92),rgba(3,13,31,.96));border-left-width:3px}
+.k b{letter-spacing:.02em;text-shadow:0 0 20px rgba(53,217,255,.24)}
+.hd2 a{transition:background .18s ease,color .18s ease,border-color .18s ease,box-shadow .18s ease}
+.hd2 a.on{box-shadow:0 0 18px rgba(30,167,255,.18),inset 0 0 14px rgba(30,167,255,.08)}
+canvas.c{box-shadow:inset 0 0 24px rgba(30,130,255,.06)}
+#rad{box-shadow:inset 0 0 80px rgba(52,211,153,.12),0 0 28px rgba(52,211,153,.12)}
+.mc{border-color:rgba(65,170,255,.34);box-shadow:0 8px 24px rgba(0,0,0,.25),0 0 18px rgba(30,110,255,.12)}
+@keyframes skyLogoPulse{0%,100%{filter:drop-shadow(0 0 6px rgba(53,217,255,.34))}50%{filter:drop-shadow(0 0 13px rgba(53,217,255,.68))}}
+@keyframes skyScanSheen{0%{background-position:120% 0}100%{background-position:-120% 0}}
+@media(max-width:720px){.hero{min-height:500px}.panel{box-shadow:0 8px 22px rgba(0,0,0,.18),inset 0 1px 0 rgba(180,220,255,.04)}.hero::after{animation-duration:13s}}
+@media(prefers-reduced-motion:reduce){.logo,.hero::after{animation:none!important}.panel,.btn{transition:none!important}.btn::after{display:none}}
+
+</style><style>
+body.locked>*:not(#skylogin){display:none!important}
+#skylogin{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(1200px 600px at 50% -10%,#0d2140,#040912);font-family:Inter,system-ui,sans-serif;color:#e8f1ff}
+#skylogin[hidden]{display:none!important}
+#skylogin form{width:100%;max-width:360px;background:rgba(12,24,46,.85);border:1px solid rgba(90,170,255,.28);border-radius:14px;padding:28px 24px;box-shadow:0 0 40px rgba(34,211,238,.18)}
+#skylogin h1{margin:0 0 4px;font:700 22px Orbitron,Inter,sans-serif;letter-spacing:.12em;color:#22d3ee;text-align:center}
+#skylogin p{margin:0 0 20px;text-align:center;color:#8da3c6;font-size:13px}
+#skylogin label{display:block;font-size:12px;color:#8da3c6;margin:12px 0 6px}
+#skylogin input{width:100%;padding:11px 12px;border-radius:8px;border:1px solid rgba(90,170,255,.3);background:#0b1b36;color:#e8f1ff;font-size:15px}
+#skylogin button{width:100%;margin-top:20px;padding:12px;border:0;border-radius:8px;background:#22d3ee;color:#031019;font-weight:600;font-size:15px}
+#skylogin .er{min-height:18px;margin-top:12px;text-align:center;color:#fb5a6b;font-size:13px}
+</style>
+
+<style id="skythron-mobile-refinement">
+/* SKYTHRON refinement: clearer spacing, touch targets and compact-phone layout */
+html{scroll-behavior:smooth}
+body{line-height:1.45}
+button,.ib,.chip{touch-action:manipulation}
+button:disabled{opacity:.55;cursor:not-allowed}
+.panel{transition:border-color .18s ease,box-shadow .18s ease}
+.btn,.ib{min-height:40px}
+.hd2 .in{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.hd2 a{min-height:38px;display:inline-flex;align-items:center}
+.search input,.search select{min-height:42px}
+#skylogin input{min-height:44px}
+#skylogin button{min-height:46px}
+.hardware-banner{line-height:1.45}
+@media(max-width:720px){
+  .hd1{gap:10px;padding-block:9px}
+  .hd2 .in{gap:5px;padding-block:7px;scrollbar-width:none}
+  .hd2 .in::-webkit-scrollbar{display:none}
+  .hd2 a{padding:9px 11px;font-size:12px}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .k{padding:12px;gap:5px}
+  .k b{font-size:clamp(19px,5.5vw,25px)}
+  .k span{font-size:10px;letter-spacing:.07em}
+  .k em{font-size:10px;line-height:1.35}
+  .hero{min-height:530px}
+  .txt{max-width:100%;padding:18px}
+  .txt p{max-width:360px;font-size:13px}
+  .mcs{left:12px;right:12px;bottom:12px;max-width:none;gap:7px}
+  .mc{min-width:0;flex:1;padding:8px}
+  .mc span{font-size:9px;line-height:1.25}
+  .mc b{font-size:19px}
+  .panel{border-radius:13px}
+  .btn{padding:10px 16px}
+  .rfbox{max-width:100%}
+}
+@media(max-width:390px){
+  .in{padding-left:12px;padding-right:12px}
+  .brand b{font-size:15px}
+  .hr{gap:7px;font-size:10px}
+  .hr time{font-size:10px}
+  .ib{padding:6px 8px;font-size:12px}
+  .kpis{gap:8px}
+  .k{padding:10px}
+  .k span{font-size:9px}
+  .k em{font-size:9px}
+  .txt{padding:15px}
+  .txt h1{font-size:23px}
+  .txt p{font-size:12px;line-height:1.5}
+  .mcs{left:9px;right:9px;gap:5px}
+  .mc{padding:7px 6px}
+  .mc span{font-size:8px}
+  .mc b{font-size:17px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .panel{transition:none}
+}
+</style>
+
+<style>
+
+/* SKYTHRON AI assistant */
+#sky-ai-launcher{position:fixed;right:20px;bottom:20px;z-index:10020;width:68px;height:68px;border:1px solid rgba(112,220,255,.78);border-radius:50%;background:radial-gradient(circle at 35% 25%,#9bf4ff 0,#1789ed 34%,#071c48 76%);color:#dffaff;box-shadow:0 8px 32px rgba(15,150,255,.48),0 0 0 5px rgba(30,167,255,.12),inset 0 0 16px rgba(120,230,255,.5);display:grid;place-items:center;cursor:pointer;overflow:visible}
+#sky-ai-launcher .sky-ai-pulse{position:absolute;inset:-5px;border:1px solid rgba(53,217,255,.5);border-radius:50%;animation:skyAiPulse 2.2s ease-out infinite;pointer-events:none}
+@keyframes skyAiPulse{0%{transform:scale(.9);opacity:.9}100%{transform:scale(1.35);opacity:0}}
+#sky-ai-window{position:fixed;right:20px;bottom:102px;z-index:10021;width:min(410px,calc(100vw - 28px));height:min(640px,calc(100dvh - 130px));min-height:390px;display:none;flex-direction:column;overflow:hidden;border:1px solid rgba(65,170,255,.5);border-radius:22px;background:radial-gradient(ellipse at 50% -10%,rgba(22,115,220,.2),transparent 42%),linear-gradient(160deg,#0a1c38 0%,#030a18 100%);color:#e8f1ff;box-shadow:0 22px 70px rgba(0,0,0,.62),0 0 42px rgba(30,130,255,.22);font-family:Inter,system-ui,sans-serif}
+#sky-ai-window.sky-ai-open{display:flex}
+.sky-ai-head{display:flex;align-items:center;gap:11px;padding:13px 15px;background:radial-gradient(ellipse at 15% 0%,rgba(28,135,255,.26),transparent 55%),linear-gradient(100deg,#06132a,#0b2b50 65%,#07162d);border-bottom:1px solid rgba(90,170,255,.3)}
+.sky-ai-avatar{width:48px;height:48px;flex:none;display:grid;place-items:center;border-radius:15px;background:radial-gradient(circle at 35% 25%,#5ceaff,#116bd4 48%,#071a3c 100%);border:1px solid rgba(113,222,255,.7);box-shadow:0 0 22px rgba(30,167,255,.42),inset 0 0 12px rgba(130,230,255,.25);overflow:hidden} .sky-ai-robot{width:100%;height:100%;display:block;filter:drop-shadow(0 0 5px rgba(43,220,255,.45))}
+.sky-ai-headcopy{flex:1;min-width:0}.sky-ai-headcopy strong{display:block;font:700 13px Orbitron,Inter,sans-serif;letter-spacing:.08em;color:#eaf7ff}.sky-ai-headcopy small{display:block;margin-top:3px;color:#7ee7c6;font-size:10px}
+.sky-ai-iconbtn{width:32px;height:32px;border:1px solid rgba(130,190,255,.2);border-radius:9px;background:rgba(255,255,255,.04);color:#bcd5f4;font-size:17px;cursor:pointer}
+#sky-ai-messages{flex:1;min-height:0;overflow:auto;padding:15px 12px;display:flex;flex-direction:column;gap:12px;scroll-behavior:smooth}
+.sky-ai-msg{max-width:91%;padding:10px 12px;border-radius:13px;font-size:12.5px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
+.sky-ai-msg.bot{align-self:flex-start;background:rgba(16,42,72,.95);border:1px solid rgba(74,151,220,.2);color:#dcecff;border-top-left-radius:4px}
+.sky-ai-msg.user{align-self:flex-end;background:linear-gradient(135deg,#1259a8,#1678a9);border:1px solid rgba(87,191,255,.25);color:#fff;border-top-right-radius:4px}
+.sky-ai-msg.error{border-color:rgba(251,90,107,.45);color:#ffd4d9}
+.sky-ai-typing{color:#83a8ce;font-size:11px;padding:0 4px}
+.sky-ai-suggestions{display:flex;gap:7px;flex-wrap:wrap;padding:0 12px 10px}
+.sky-ai-suggestions button{border:1px solid rgba(73,160,230,.3);border-radius:999px;padding:7px 9px;background:rgba(24,73,118,.25);color:#bfe8ff;font-size:10px;cursor:pointer}
+.sky-ai-compose{display:flex;align-items:flex-end;gap:8px;padding:11px;border-top:1px solid rgba(90,170,255,.2);background:rgba(2,9,22,.75)}
+#sky-ai-input{flex:1;min-width:0;max-height:110px;resize:none;border:1px solid rgba(90,170,255,.3);border-radius:12px;background:#07162c;color:#eff8ff;padding:11px 12px;font:12px/1.45 Inter,system-ui,sans-serif;outline:none}
+#sky-ai-input:focus{border-color:#22d3ee;box-shadow:0 0 0 2px rgba(34,211,238,.1)}
+#sky-ai-send{width:42px;height:42px;flex:none;border:0;border-radius:12px;background:linear-gradient(135deg,#1476d4,#22d3ee);color:#03101d;font-size:18px;font-weight:900;cursor:pointer}
+#sky-ai-send:disabled{opacity:.45;cursor:wait}
+.sky-ai-foot{padding:0 12px 9px;text-align:center;color:#6884a7;background:rgba(2,9,22,.75);font-size:9px}
+@media(max-width:520px){#sky-ai-launcher{right:14px;bottom:14px;width:56px;height:56px}#sky-ai-window{right:8px;bottom:80px;width:calc(100vw - 16px);height:min(72dvh,620px);min-height:360px}}
+
+</style>
+</head><body>
+<div id="skylogin"><form id="lgf" autocomplete="off"><h1>SKYTHRON</h1><p>Smart Scan &mdash; secure access</p><label for="lgu">Login ID</label><input id="lgu" type="text" autocapitalize="none" autocorrect="off" required><label for="lgp">Password</label><input id="lgp" type="password" required><button type="submit">Log in</button><div class="er" id="lge" role="alert"></div></form></div>
+<script>
+(function(){
+document.body.classList.add("locked");
+function h(s){var a=0xdeadbeef,b=0x41c6ce57;for(var i=0;i<s.length;i++){var c=s.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}
+a=Math.imul(a^(a>>>16),2246822507)^Math.imul(b^(b>>>13),3266489909);b=Math.imul(b^(b>>>16),2246822507)^Math.imul(a^(a>>>13),3266489909);return(4294967296*(2097151&b)+(a>>>0)).toString(36)}
+document.getElementById("lgf").addEventListener("submit",function(e){e.preventDefault();
+var u=document.getElementById("lgu").value.trim().toLowerCase(),p=document.getElementById("lgp").value;
+if(h("SKY|"+u)==="1zgf4mxbl3z"&&h("SKY|"+p)==="gar5a565rq"){document.body.classList.remove("locked");document.getElementById("skylogin").hidden=true;window.dispatchEvent(new Event("resize"))}
+else{document.getElementById("lge").textContent="Incorrect Login ID or password.";document.getElementById("lgp").value=""}});
+})();
+</script>
+
+<title>SKYTHRON Smart Scan</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout: wide marketplace-style shell. Navy header with search, page tabs below, full-width content pages. Dark-first RF console look. */
+:root{--bg:#040912;--bg2:#0a1830;--panel:rgba(12,24,46,.78);--line:rgba(90,170,255,.22);--tx:#e8f1ff;--mut:#8da3c6;--cy:#22d3ee;--ac2:#6366f1;--gr:#34d399;--rd:#fb5a6b;--am:#fbbf24;--glow:rgba(34,211,238,.35);--ink:rgba(0,0,0,.28);--hd:#06101f;--hd2:#0d2140;--hdx:#e8f1ff;--hdm:#8da3c6;--fld:#0b1b36;--fldx:#e8f1ff;--on:#031019;--hl:rgba(90,170,255,.14);color-scheme:dark}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#eaf1fb;--bg2:#d4e3f8;--panel:rgba(255,255,255,.88);--line:rgba(30,90,200,.25);--tx:#0b1a33;--mut:#4f6489;--gr:#047857;--rd:#dc2626;--am:#b45309;--ink:rgba(8,40,90,.07);--fld:#ffffff;--fldx:#0b1a33;--on:#ffffff;--hl:rgba(30,90,200,.12);--hd:#0f2a52;--hd2:#173a70;color-scheme:light}}
+:root[data-theme="light"]{--bg:#eaf1fb;--bg2:#d4e3f8;--panel:rgba(255,255,255,.88);--line:rgba(30,90,200,.25);--tx:#0b1a33;--mut:#4f6489;--gr:#047857;--rd:#dc2626;--am:#b45309;--ink:rgba(8,40,90,.07);--fld:#ffffff;--fldx:#0b1a33;--on:#ffffff;--hl:rgba(30,90,200,.12);--hd:#0f2a52;--hd2:#173a70;color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-padding-top:120px}
+body{margin:0;background:var(--bg);background-image:radial-gradient(1400px 700px at 50% -10%,var(--bg2),transparent);color:var(--tx);font-family:Inter,system-ui,sans-serif;font-size:14px;min-height:100%;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:40;background:var(--hd)}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(120,180,255,.02) 3px 4px)}
+:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--cy)}
+.in{max-width:1760px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main.in{padding-block:18px 28px;position:relative;z-index:1}
+/* header */
+.hd{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:var(--hd);color:var(--hdx);box-shadow:0 2px 18px rgba(0,0,0,.35)}
+.hd1{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding-block:10px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--hdx)}
+.logo{width:34px;height:34px;border-radius:10px;background:conic-gradient(from 200deg,var(--cy),var(--ac2),var(--cy));box-shadow:0 0 18px var(--glow);position:relative;flex:none}
+.logo::after{content:"";position:absolute;inset:7px;border-radius:50%;border:2px solid var(--hd);border-top-color:transparent}
+.brand b{font:700 17px Orbitron,sans-serif;letter-spacing:.14em;display:block}
+.brand small{color:var(--hdm);font-size:10px;letter-spacing:.08em;white-space:nowrap}
+.search{flex:1 1 380px;display:flex;position:relative;min-width:0;max-width:900px;margin:0 auto}
+.search select{background:var(--hd2);color:var(--hdx);border:1px solid var(--line);border-right:0;border-radius:10px 0 0 10px;padding:0 10px;font-size:13px}
+.search input{flex:1;min-width:0;background:var(--fld);color:var(--fldx);border:1px solid var(--line);padding:10px 12px;font-size:14px;border-radius:0}
+.search .go{background:var(--cy);color:var(--on);border:0;border-radius:0 10px 10px 0;padding:0 16px;font-size:18px;font-weight:700}
+.sr{position:absolute;left:0;right:0;top:calc(100% + 6px);background:var(--bg2);color:var(--tx);border:1px solid var(--line);border-radius:12px;padding:6px;max-height:360px;overflow:auto;box-shadow:0 12px 32px rgba(0,0,0,.45);z-index:50}
+.sr button{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:none;border:0;color:var(--tx);padding:8px 10px;border-radius:8px}
+.sr button:hover,.sr button:focus-visible{background:var(--hl)}
+.sr .kd{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--cy);min-width:52px}
+.sr .b{margin-left:auto;color:var(--mut);font-size:12px;white-space:nowrap}
+.sr p{margin:0;padding:10px;color:var(--mut)}
+.hr{display:flex;align-items:center;gap:12px;color:var(--hdm);font-size:12px}
+.st{display:flex;align-items:center;gap:8px}.st b{color:var(--hdx);font-weight:600}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--mut);flex:none}
+.dot.sweeping{background:var(--am);box-shadow:0 0 10px var(--am);animation:p 1s infinite}
+.dot.monitoring{background:var(--gr);box-shadow:0 0 10px var(--gr);animation:p 1.6s infinite}
+@keyframes p{50%{opacity:.35}}
+.ib{background:var(--hd2);color:var(--hdx);border:1px solid var(--line);border-radius:10px;padding:7px 11px;font-size:14px;text-decoration:none;display:inline-flex;gap:6px;align-items:center}
+.alb b{background:var(--rd);color:var(--on);border-radius:99px;padding:0 7px;font-size:11px;line-height:18px;min-width:18px;text-align:center}
+.hd2{background:var(--hd2);border-top:1px solid var(--line)}
+.hd2 .in{display:flex;gap:4px;overflow-x:auto;padding-block:6px}
+.hd2 a{padding:7px 14px;border-radius:8px;color:var(--hdm);font-weight:500;white-space:nowrap;text-decoration:none;border:1px solid transparent}
+.hd2 a:hover{color:var(--hdx)}
+.hd2 a.on{color:var(--hdx);border-color:var(--cy);box-shadow:0 0 12px var(--glow)}
+.rfbox{margin-top:12px;padding:12px;border:1px solid var(--line);border-radius:12px;background:rgba(34,211,238,.06);max-width:390px}.rfbox[hidden]{display:none!important}.rfbox label{display:block;color:var(--mut);font-size:11px;margin:8px 0 5px}.rfbox input{width:100%;padding:9px 10px;border-radius:8px;border:1px solid var(--line);background:var(--fld);color:var(--fldx)}.rfstatus{font-size:12px;color:var(--mut);margin-top:8px}.rfstatus.ok{color:var(--gr)}.rfstatus.bad{color:var(--rd)}
+/* generic */
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:16px;position:relative;min-width:0}
+.col{display:flex;flex-direction:column;gap:14px;min-width:0}
+h2{font:700 20px Orbitron,sans-serif;margin:0}
+h3{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin:0 0 12px;display:flex;justify-content:space-between;gap:10px;font-weight:600}
+h3 s{text-decoration:none;color:var(--mut)}h3 s.live{color:var(--rd)}
+.ph{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.pg{display:flex;flex-direction:column;gap:14px}
+.btn{display:inline-block;padding:10px 20px;border-radius:10px;background:var(--cy);color:var(--on);font-weight:600;border:0;box-shadow:0 0 20px var(--glow)}
+.btn.stop{background:var(--rd);box-shadow:none}
+.btn.ghost{background:var(--hl);color:var(--tx);box-shadow:none;border:1px solid var(--line)}
+.btn.sm{padding:6px 12px;font-size:12px}
+canvas.c{width:100%;display:block;border-radius:10px;background:var(--ink)}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+td,th{padding:8px 8px;text-align:left;white-space:nowrap}
+th{color:var(--mut);font-weight:500;font-size:12px}
+tr+tr td{border-top:1px solid var(--line)}
+tr.sel td{background:var(--hl)}
+tr[data-i] {cursor:pointer}
+td.empty{color:var(--mut);white-space:normal;padding:18px 8px}
+.tg{padding:2px 9px;border-radius:99px;font-size:11px;display:inline-block}
+.ok{background:rgba(52,211,153,.16);color:var(--gr)}.un{background:rgba(251,191,36,.16);color:var(--am)}.al{background:rgba(251,90,107,.16);color:var(--rd)}
+.ex{background:var(--hl);color:var(--mut)}
+/* dashboard */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.k{display:flex;flex-direction:column;gap:6px}
+.k span{color:var(--mut);font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+.k b{font:700 28px Orbitron,sans-serif;font-variant-numeric:tabular-nums}
+.k em{font-style:normal;font-size:12px;color:var(--gr)}
+.bar{height:4px;border-radius:4px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--cy),var(--gr));width:0;transition:width .6s}
+.dg{display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:14px}
+.dg2{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px}
+.hero{min-height:560px;overflow:hidden;padding:0}
+#globe{position:absolute;inset:0;width:100%;height:100%}
+.txt{position:relative;padding:26px;max-width:400px}
+.txt h1{font:700 clamp(22px,3vw,32px)/1.15 Orbitron,sans-serif;margin:0}
+.txt h1 em{font-style:normal;color:var(--cy);text-shadow:0 0 18px var(--glow)}
+.txt p{color:var(--mut);margin:12px 0 18px;line-height:1.55}
+.alert{position:absolute;right:16px;bottom:16px;background:var(--bg2);border:1px solid var(--rd);border-radius:12px;padding:10px 14px;font-size:12px;box-shadow:0 0 20px rgba(251,90,107,.3)}
+.alert b{color:var(--rd);display:block;letter-spacing:.06em}
+.dl{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;margin:0;font-size:13px}
+.dl dt{color:var(--mut)}.dl dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+.pb{height:6px;border-radius:6px;background:var(--line);overflow:hidden;margin:12px 0 0}
+.pb i{display:block;height:100%;width:0;background:var(--cy);transition:width .15s linear}
+#spec,#spec2{height:170px}#spec2{height:380px}
+#wf,#wf2{height:110px;image-rendering:pixelated;background:#000}#wf2{height:280px}
+#lg{font:12px/1.9 ui-monospace,Menlo,monospace;color:var(--mut);min-height:150px}
+#lg div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ev-ok{color:var(--gr)}.ev-un{color:var(--am)}.ev-al{color:var(--rd)}
+/* signals / history / config */
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{background:var(--hl);border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:12px}
+.chip.on{border-color:var(--cy);box-shadow:0 0 10px var(--glow)}
+.two{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px;align-items:start}
+.note{background:var(--hl);border:1px solid var(--line);border-radius:12px;padding:10px 14px;color:var(--mut);font-size:13px}
+.grid2{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px}
+#rad{height:520px;cursor:crosshair}
+.ctl{display:grid;gap:12px;margin-bottom:12px}.ctl label{display:flex;flex-direction:column;gap:4px;color:var(--mut);font-size:12px}
+.chs{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:14px}.chs label{display:flex;align-items:center;gap:6px;color:var(--mut);font-size:13px}
+input[type=range]{width:100%;accent-color:var(--cy)}
+input[type=checkbox]{accent-color:var(--cy)}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.sw{width:26px;height:26px;border-radius:50%;cursor:pointer;border:2px solid var(--line);padding:0}
+.sw.on{border-color:var(--tx);box-shadow:0 0 10px var(--glow)}
+.cfg{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.cfg label.f{display:flex;flex-direction:column;gap:6px;color:var(--mut);font-size:13px;margin-bottom:12px}
+footer{margin-top:6px;display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between;align-items:center;color:var(--mut);font-size:12px}
+footer button{background:none;border:0;color:var(--cy);text-decoration:underline;padding:0}
+/* toast + modal */
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));max-width:min(92vw,560px);background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:10px 14px;z-index:60;font-size:13px;box-shadow:0 8px 26px rgba(0,0,0,.4);display:flex;gap:12px;align-items:center}
+.toast.al{border-color:var(--rd);box-shadow:0 0 22px rgba(251,90,107,.35)}.toast.ok{border-color:var(--gr)}
+.toast button{background:var(--cy);color:var(--on);border:0;border-radius:8px;padding:5px 10px;font-weight:600;white-space:nowrap}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:16px;z-index:70}
+.box{max-width:600px;max-height:85vh;overflow:auto;background:var(--bg2)}
+.box h2{margin-bottom:10px}.box ol{padding-left:18px;line-height:1.6;color:var(--mut);margin:0}.box li{margin-bottom:8px}.box li b{color:var(--tx)}.box p{color:var(--mut);line-height:1.6}
+@media (max-width:1100px){.dg,.dg2,.two,.grid2{grid-template-columns:1fr}.hero{min-height:500px}}
+@media (max-width:720px){.search{order:3;flex-basis:100%;max-width:none}.hr{margin-left:auto}.brand small{display:none}#rad{height:400px}#spec2{height:260px}.txt{padding:18px}}
+@media (prefers-reduced-motion:reduce){.dot{animation:none!important}.bar i,.pb i{transition:none}}
+/* SkyGuard-style look (visual only) */
+:root{--cy:#1ea7ff;--glow:rgba(30,167,255,.45);--line:rgba(56,140,255,.32)}
+body{background:#020611;background-image:radial-gradient(1200px 600px at 60% 0,rgba(14,60,150,.35),transparent)}
+.hd{background:linear-gradient(90deg,#020813,#06193a 55%,#020813);border-bottom:1px solid var(--line)}
+.logo{border-radius:6px;clip-path:polygon(0 0,100% 18%,62% 100%,38% 62%);background:linear-gradient(135deg,#1ea7ff,#2b5cff)}
+.logo::after{display:none}
+.panel{background:linear-gradient(160deg,rgba(10,30,66,.8),rgba(3,10,26,.88));border:1px solid var(--line);border-radius:14px;box-shadow:0 0 26px rgba(30,110,255,.14),inset 0 0 34px rgba(20,80,200,.07)}
+.hero{background:radial-gradient(circle at 62% 50%,rgba(20,100,240,.3),transparent 52%),radial-gradient(1.2px 1.2px at 8% 18%,#fff,transparent),radial-gradient(1px 1px at 22% 72%,#9cf,transparent),radial-gradient(1.4px 1.4px at 38% 12%,#fff,transparent),radial-gradient(1px 1px at 55% 88%,#cdf,transparent),radial-gradient(1.2px 1.2px at 78% 14%,#fff,transparent),radial-gradient(1px 1px at 92% 60%,#9cf,transparent),radial-gradient(1px 1px at 70% 90%,#fff,transparent),linear-gradient(160deg,#04122c,#010712)}
+.txt h1{font-size:clamp(24px,3.2vw,36px)}
+.txt h1 em{color:#1ea7ff}
+.btn{border-radius:999px;background:linear-gradient(90deg,#1259d6,#1ea7ff);color:#fff;box-shadow:0 0 22px var(--glow)}
+.btn.stop{background:linear-gradient(90deg,#c01f3a,#fb5a6b);color:#fff}
+.k{border-left:3px solid var(--cy)}
+.k b{color:#eaf4ff;text-shadow:0 0 16px var(--glow)}
+.bar i{background:linear-gradient(90deg,#1259d6,#1ea7ff,#34d399)}
+.alert{background:rgba(48,6,14,.88);border-color:#ff4458;box-shadow:0 0 24px rgba(255,68,88,.45)}
+.alert b{color:#ff5468}
+h3{color:#9fc4f5}
+canvas.c{background:rgba(0,10,28,.6);border:1px solid rgba(56,140,255,.18)}
+#wf,#wf2{border:1px solid rgba(56,140,255,.18)}
+.hd2 a.on{background:linear-gradient(90deg,rgba(20,90,220,.5),rgba(20,90,220,.12));border-color:#1ea7ff;color:#fff}
+@media (min-width:1101px){
+ body{padding-left:208px}
+ .hd{margin-left:-208px;padding-left:208px}
+ .hd1{margin-left:-208px;padding-left:16px}
+ .hd2{position:fixed;left:0;top:calc(64px + env(safe-area-inset-top,0px));bottom:0;width:200px;background:linear-gradient(180deg,rgba(5,16,36,.97),rgba(2,7,18,.97));border-top:0;border-right:1px solid var(--line);z-index:25}
+ .hd2 .in{flex-direction:column;gap:6px;padding:16px 10px;overflow:visible}
+ .hd2 a{padding:11px 14px;border-radius:10px;font-size:14px}
+ .hd2 a:hover{background:rgba(30,110,255,.14)}
+}
+.mcs{position:absolute;left:16px;bottom:16px;display:flex;gap:10px;z-index:2;max-width:calc(100% - 32px)}
+.mc{width:132px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:rgba(3,12,30,.74);backdrop-filter:blur(8px);box-shadow:0 0 16px rgba(30,110,255,.15)}
+.mc.r{border-color:rgba(251,90,107,.4)}
+#rad{background:#010a12;border:1px solid rgba(52,211,153,.3);box-shadow:inset 0 0 70px rgba(52,211,153,.1),0 0 24px rgba(52,211,153,.1)}
+#p-radar .grid2>.panel:first-child{border-color:rgba(52,211,153,.28)}
+.mc span{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.mc b{display:block;font:700 24px Orbitron,sans-serif;margin:2px 0 4px}
+.mc svg{width:100%;height:22px;display:block}
+.alert{bottom:auto;top:16px}
+.gauge{display:flex;align-items:center;gap:16px}
+@media (max-width:720px){.mcs{gap:6px}.mc{width:auto;flex:1;padding:8px}.mc b{font-size:18px}}
+</style>
+
+<header class="hd">
+ <div class="in hd1">
+  <a class="brand" href="#dashboard"><span class="logo"></span><span><b>SKYTHRON</b><small>SMART SCAN · RF INTELLIGENCE</small></span></a>
+  <form class="search" id="sf" autocomplete="off" role="search">
+   <select id="sc" aria-label="Search in"><option value="all">All</option><option value="sig">Signals</option><option value="tgt">Targets</option><option value="his">History</option></select>
+   <input id="q" type="search" placeholder="Search frequency, signal type, target ID or scan" aria-label="Search">
+   <button class="go" type="submit" aria-label="Search">&#8981;</button>
+   <div class="sr" id="sr" hidden></div>
+  </form>
+  <div class="hr">
+   <span class="st"><i class="dot" id="dot"></i><b id="stx">Idle</b></span>
+   <time id="clk"></time>
+   <button class="ib" id="tm" type="button" aria-label="Switch light or dark theme">&#9680;</button>
+   <a class="ib alb" href="#radar">Alerts <b id="ac">0</b></a>
+  </div>
+ </div>
+ <nav class="hd2" aria-label="Pages"><div class="in" id="nav">
+  <a data-p="dashboard" href="#dashboard">Dashboard</a><a data-p="spectrum" href="#spectrum">Spectrum</a><a data-p="signals" href="#signals">Signals</a><a data-p="radar" href="#radar">Radar &amp; Alerts</a><a data-p="history" href="#history">History</a><a data-p="config" href="#config">Settings</a>
+ </div></nav>
+</header>
+
+<main class="in">
+
+<section id="p-dashboard" class="pg">
+ <div class="hardware-banner" role="status" aria-live="polite">
+  <div class="hb-icon">RF</div><div class="hb-copy"><strong id="hardwareStateTitle">DEMO MODE ACTIVE</strong><span id="hardwareStateText">Simulated data only. Connect a compatible SDR receiver and RF bridge to display real RF measurements.</span></div><span class="hb-pill" id="hardwareStatePill">SIMULATED</span>
+ </div>
+ <div class="kpis">
+  <div class="panel k"><span>Signals detected</span><b id="k1">—</b><em id="k1n">No scan running</em><div class="bar"><i id="b1"></i></div></div>
+  <div class="panel k"><span>Noise floor</span><b id="k2">—</b><em id="k2n">Waiting for scan</em><div class="bar"><i id="b2"></i></div></div>
+  <div class="panel k"><span>Peak SNR</span><b id="k3">—</b><em id="k3n">Waiting for scan</em><div class="bar"><i id="b3"></i></div></div>
+  <div class="panel k"><span>Receivers online</span><b>0 / 8</b><em id="k4n">Standby</em><div class="bar"><i style="width:100%"></i></div></div>
+ </div>
+ <div class="dg">
+  <div class="panel hero">
+   <canvas id="globe"></canvas>
+   <div class="txt"><h1>Real-Time <em>RF Spectrum</em> Monitoring</h1><p id="hp"></p><button class="btn" type="button" data-scan>Start Live Scan</button><label>Scan Mode:<select id="scanMode">
+<option value="demo">Demo Mode</option>
+<option value="real">Real Scan Mode</option>
+</select></label>
+    <div class="rfbox" id="rfBox" hidden>
+     <b style="font-size:12px;color:var(--cy)">REAL RECEIVER CONNECTION</b>
+     <label for="rfUrl">RF bridge WebSocket address</label>
+     <input id="rfUrl" type="url" value="ws://localhost:8765" placeholder="ws://localhost:8765" autocomplete="url">
+     <div class="row" style="margin-top:9px"><button class="btn sm" type="button" id="rfConnect">Connect receiver</button><button class="btn ghost sm" type="button" id="rfDisconnect">Disconnect</button></div>
+     <div class="rfstatus" id="rfStatus">Not connected · no real RF data available</div>
+     <p style="font-size:11px;line-height:1.45;color:var(--mut);margin:8px 0 0">Requires a compatible SDR receiver and a separate local RF bridge. No hardware is connected yet, so this page cannot currently measure real signals. The browser cannot detect RF by itself.</p>
+    </div>
+   </div>
+   <div class="mcs"><div class="mc"><span>Signals detected</span><b id="mc1">0</b><svg id="sp1" viewBox="0 0 100 22" preserveAspectRatio="none"></svg></div><div class="mc r"><span>Alerts raised</span><b id="mc2">0</b><svg id="sp2" viewBox="0 0 100 22" preserveAspectRatio="none"></svg></div><div class="mc"><span>Demo / bridge targets</span><b id="mc3">0</b><svg id="sp3" viewBox="0 0 100 22" preserveAspectRatio="none"></svg></div></div>
+   <div class="alert" id="ac-card" hidden><b>UNKNOWN EMITTER</b><span id="ac-tx"></span></div>
+  </div>
+  <div class="col">
+   <div class="panel"><h3>Demo risk indicator <s>Simulated</s></h3><div class="gauge"><svg viewBox="0 0 84 84" width="96" height="96"><circle cx="42" cy="42" r="34" fill="none" stroke="rgba(90,170,255,.18)" stroke-width="7"/><circle id="gr" cx="42" cy="42" r="34" fill="none" stroke="#34d399" stroke-width="7" stroke-linecap="round" stroke-dasharray="213.6" stroke-dashoffset="213.6" transform="rotate(-90 42 42)" style="transition:stroke-dashoffset .6s,stroke .6s;filter:drop-shadow(0 0 5px currentColor)"/><text id="gp" x="42" y="47" text-anchor="middle" fill="#eaf4ff" font-size="17" font-weight="700" font-family="Orbitron,sans-serif">0%</text></svg><div><b id="gl" style="font-size:18px">Standby</b><p style="margin:4px 0 0;color:var(--mut);font-size:12px;line-height:1.5">Illustrative score only; not a confirmed drone or threat assessment</p></div></div></div>
+   <script>(function(){var q=function(s){return document.querySelector(s)},n=function(s){return parseInt((q(s)||{}).textContent,10)||0},H=[[],[],[]],C=['#34d399','#fb5a6b','#1ea7ff'];
+function tick(){var s=n('#k1'),a=n('#ac'),t=n('#sd-tgt'),v=[s,a,t];
+for(var i=0;i<3;i++){var h=H[i];h.push(v[i]);while(h.length>20)h.shift();while(h.length<20)h.unshift(0);var m=Math.max(4,Math.max.apply(null,h));var p=h.map(function(y,k){return (k*100/19).toFixed(1)+','+(21-y/m*19).toFixed(1)}).join(' ');q('#sp'+(i+1)).innerHTML='<polyline points="'+p+'" fill="none" stroke="'+C[i]+'" stroke-width="1.6"/>';q('#mc'+(i+1)).textContent=v[i]}
+var idle=((q('#stx')||{}).textContent||'').trim()==='Idle',pc=idle?0:Math.min(100,a*30+t*15+s*2),col=pc<35?'#34d399':pc<70?'#fbbf24':'#fb5a6b',r=q('#gr');
+r.setAttribute('stroke-dashoffset',(213.6*(1-pc/100)).toFixed(1));r.setAttribute('stroke',col);r.style.color=col;q('#gp').textContent=pc+'%';q('#gl').textContent=idle?'Standby':pc<35?'Low':pc<70?'Medium':'High';q('#gl').style.color=idle?'':col}
+tick();setInterval(tick,1000)})();</script>
+   <div class="panel"><h3>Scan details <s id="sdst">Idle</s></h3>
+    <dl class="dl"><dt>Band</dt><dd>400–500 MHz</dd><dt>Resolution</dt><dd>0.625 MHz per bin</dd><dt>Elapsed</dt><dd id="sd-el">—</dd><dt>Sweep position</dt><dd id="sd-cur">—</dd><dt>Signals found</dt><dd id="sd-sig">0</dd><dt>Targets reported by feed</dt><dd id="sd-tgt">0</dd><dt>Alerts sent</dt><dd id="sd-al">0</dd></dl>
+    <div class="pb"><i id="sdp"></i></div></div>
+   <div class="panel"><h3>Live spectrum <s id="live">○ STANDBY</s></h3><canvas id="spec" class="c"></canvas></div>
+   <div class="panel"><h3>Waterfall · demo band 400–500 MHz</h3><canvas id="wf" class="c" width="160" height="64"></canvas></div>
+  </div>
+ </div>
+ <div class="dg2">
+  <div class="panel"><h3>Detected signals <a href="#signals">View all</a></h3><div class="tw"><table><thead><tr><th>MHz</th><th>Type</th><th>dBm</th><th>Status</th></tr></thead><tbody id="tb"></tbody></table></div></div>
+  <div class="panel"><h3>Event log</h3><div id="lg"></div></div>
+ </div>
+</section>
+
+<section id="p-spectrum" class="pg" hidden>
+ <div class="ph"><h2>Spectrum</h2><button class="btn" type="button" data-scan>Start Live Scan</button></div>
+ <div class="panel"><h3>Spectrum with peak hold <span style="text-transform:none;letter-spacing:0">Demo band: 400–500 MHz · real band depends on receiver feed</span></h3><canvas id="spec2" class="c"></canvas></div>
+ <div class="panel"><h3>Waterfall · newest row on top</h3><canvas id="wf2" class="c" width="160" height="64"></canvas></div>
+</section>
+
+<section id="p-signals" class="pg" hidden>
+ <div class="ph"><h2>Signals</h2><div class="chips" id="chips"><button class="chip on" type="button" data-f="all">All</button><button class="chip" type="button" data-f="ok">Known</button><button class="chip" type="button" data-f="un">Review</button><button class="chip" type="button" data-f="al">Alert</button></div></div>
+ <div class="two">
+  <div class="panel"><div class="tw"><table><thead><tr><th>MHz</th><th>Type</th><th>dBm</th><th>Bandwidth</th><th>Modulation</th><th>Confidence</th><th>First seen</th><th>Status</th></tr></thead><tbody id="tb2"></tbody></table></div></div>
+  <div class="panel"><h3>Signal details</h3><div id="sdet"></div></div>
+ </div>
+</section>
+
+<section id="p-radar" class="pg" hidden>
+ <div class="ph"><h2>RF Emitter Tracking &amp; Alerts</h2><button class="btn" type="button" data-scan>Start Live Scan</button></div>
+ <div class="grid2">
+  <div class="panel"><h3><span>RF emitter plot · <b id="rng">2–4 km</b></span><span style="text-transform:none;letter-spacing:0">Illustrative only</span></h3><canvas id="rad" class="c"></canvas></div>
+  <div class="col">
+   <div class="panel"><h3><span>Emitter reports from bridge (if supplied)</span><span id="tc"></span></h3><div class="tw"><table><thead><tr><th>ID</th><th>Type</th><th>km</th><th>Brg</th><th>Threat</th></tr></thead><tbody id="tt"></tbody></table></div></div>
+   <div class="panel"><h3>Alert options</h3>
+    <div class="ctl"><label>Minimum range: <b id="v1">2</b> km<input type="range" id="r1" min="0.5" max="4" step="0.5" value="2"></label><label>Maximum range: <b id="v2">4</b> km<input type="range" id="r2" min="1" max="5" step="0.5" value="4"></label></div>
+    <div class="chs"><label><input type="checkbox" id="c-sms" checked> SMS</label><label><input type="checkbox" id="c-em" checked> Email</label><label><input type="checkbox" id="c-sir" checked> Siren</label><label><input type="checkbox" id="c-pu" checked> Push</label><label><input type="checkbox" id="auto" checked> Auto-alert on danger</label></div>
+    <button class="btn" type="button" id="send">Send alert now</button></div>
+  </div>
+ </div>
+</section>
+
+<section id="p-history" class="pg" hidden>
+ <div class="ph"><h2>Scan history</h2><button class="btn ghost sm" type="button" id="clr">Clear my scans</button></div>
+ <div class="kpis" id="hk"></div>
+ <div class="note" id="hnote">These are example scans. They disappear once you run and stop your first scan.</div>
+ <div class="two">
+  <div class="panel"><div class="tw"><table><thead><tr><th>Scan</th><th>Started</th><th>Duration</th><th>Signals</th><th>Targets</th><th>Alerts</th><th>Result</th></tr></thead><tbody id="hb"></tbody></table></div></div>
+  <div class="panel"><h3>Scan details</h3><div id="hd"></div></div>
+ </div>
+</section>
+
+<section id="p-config" class="pg" hidden>
+ <div class="ph"><h2>Settings</h2></div>
+ <div class="cfg">
+  <div class="panel"><h3>Appearance</h3>
+   <div class="row" style="margin-bottom:14px"><button class="chip" type="button" data-mode="system">System</button><button class="chip" type="button" data-mode="light">Light</button><button class="chip" type="button" data-mode="dark">Dark</button></div>
+   <div class="row"><span style="color:var(--mut);font-size:13px">Accent color</span><button class="sw" type="button" data-a="cyan" aria-label="Cyan accent"></button><button class="sw" type="button" data-a="violet" aria-label="Violet accent"></button><button class="sw" type="button" data-a="emerald" aria-label="Emerald accent"></button><button class="sw" type="button" data-a="amber" aria-label="Amber accent"></button></div>
+  </div>
+  <div class="panel"><h3>Scanning</h3>
+   <label class="f">Sweep duration: <b id="swv">10</b> seconds<input type="range" id="swr" min="5" max="30" step="5" value="10"></label>
+   <p style="color:var(--mut);margin:0;line-height:1.5">The current demo sweep is 400–500 MHz only. Real scan coverage depends on the connected SDR hardware and antenna. Common 2.4 GHz and 5.8 GHz drone links are outside the RTL-SDR Blog V3 frequency range.</p>
+  </div>
+  <div class="panel"><h3>About this demo</h3>
+   <p style="color:var(--mut);margin:0 0 12px;line-height:1.5">Demo Mode uses simulated radio data. Receiver Connected means the RF bridge is reachable; Live RF Measurements means measurement packets are arriving. Possible Drone Signal is only a review flag and must never be treated as a confirmed drone. Real location tracking needs additional sensors and validated algorithms.</p>
+   <button class="btn ghost sm" type="button" id="hwb">How it works</button>
+  </div>
+ </div>
+</section>
+
+<footer><span>Engine: <b id="eng">Standby</b> · Demo data unless live receiver measurements are arriving</span><button type="button" id="hwb2">How it works</button></footer>
+</main>
+
+<div id="toast" class="toast" hidden></div>
+<div id="hw" class="ov" hidden role="dialog" aria-modal="true" aria-label="How it works"><div class="panel box"><h2>How this website runs</h2><ol>
+<li><b>Receiver.</b> No receiver is currently installed. Demo Mode uses simulated data. Real Scan Mode needs a compatible SDR receiver and a separate RF bridge over WebSocket.</li>
+<li><b>RF bridge messages.</b> The bridge sends JSON WebSocket messages: <code>status</code> with a device name, <code>spectrum</code> with <code>powerDbm</code> (an array of bin levels), <code>signals</code> with frequency and power fields, and <code>targets</code> with range and bearing. Frequencies may be sent as Hz or MHz.</li><li><b>Scan.</b> Demo Mode simulates a 400–500 MHz sweep. Real Scan Mode displays measurements supplied by the connected RF bridge; it does not generate fake RF readings.</li>
+<li><b>Spectrum and waterfall.</b> The band is split into 160 bins. Bar height is signal strength, and each new reading becomes one row of the waterfall.</li>
+<li><b>Signals.</b> Demo Mode uses example signals. Real Scan Mode can list measured peaks supplied by the receiver bridge; labels are not proof of a drone.</li>
+<li><b>Emitter plot.</b> This is an RF emitter display, not radar ranging. The center is only an illustrative reference point. Target distance and bearing must be supplied by an external sensor or RF bridge; an RTL-SDR alone does not calculate drone location.</li>
+<li><b>History.</b> Stopping a scan saves it to History in this browser. Real receiver scans are marked separately from demo scans.</li></ol>
+<p><button class="btn" type="button" id="hwx">Got it</button></p></div></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const fmtT=d=>new Date(d).toLocaleTimeString([],{hour12:false});
+const fmtD=d=>new Date(d).toLocaleString([],{dateStyle:'medium',timeStyle:'short'});
+const fmtDur=ms=>{const s=Math.round(ms/1000);return Math.floor(s/60)+'m '+String(s%60).padStart(2,'0')+'s'};
+function rgba(h,a){const n=parseInt(h.replace('#',''),16);return `rgba(${n>>16},${n>>8&255},${n&255},${a})`}
+function fit(c){const d=devicePixelRatio||1,r=c.getBoundingClientRect();c.width=Math.max(1,r.width*d);c.height=Math.max(1,r.height*d);const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);return{x,w:r.width,h:r.height}}
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* clock */
+const clk=()=>{$('#clk').textContent=new Date().toLocaleTimeString([],{hour12:false})};clk();setInterval(clk,1000);
+
+/* theme */
+const ACC={cyan:['#22d3ee','#0891b2','#6366f1'],violet:['#a78bfa','#7c3aed','#ec4899'],emerald:['#34d399','#059669','#22d3ee'],amber:['#fbbf24','#b45309','#fb5a6b']};
+const sys=matchMedia('(prefers-color-scheme: light)');
+let mode=store.get('sk-mode',null),acc=store.get('sk-acc','cyan');
+if(!ACC[acc])acc='cyan';if(mode!=='light'&&mode!=='dark')mode=null;
+const isLight=()=>mode?mode==='light':sys.matches;
+function theme(){const r=document.documentElement;if(mode)r.dataset.theme=mode;else delete r.dataset.theme;
+ const[d,l,s2]=ACC[acc],c=isLight()?l:d;r.style.setProperty('--cy',c);r.style.setProperty('--ac2',s2);r.style.setProperty('--glow',rgba(c,isLight()?.25:.4));
+ $$('.sw').forEach(e=>{e.style.background=ACC[e.dataset.a][0];e.classList.toggle('on',e.dataset.a===acc)});
+ $$('[data-mode]').forEach(b=>b.classList.toggle('on',b.dataset.mode===(mode||'system')))}
+$('#tm').onclick=()=>{mode=isLight()?'dark':'light';theme();store.set('sk-mode',mode)};
+$$('[data-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.mode==='system'?null:b.dataset.mode;theme();store.set('sk-mode',mode)});
+$$('.sw').forEach(e=>e.onclick=()=>{acc=e.dataset.a;theme();store.set('sk-acc',acc)});
+sys.addEventListener('change',theme);theme();
+
+/* data */
+const B=160;
+const SG=[
+{f:410.25,t:'Pager (POCSAG)',p:-63,s:'ok',bw:'25 kHz',mod:'FSK',conf:94},
+{f:433.92,t:'ISM remote',p:-48,s:'ok',bw:'200 kHz',mod:'OOK / ASK',conf:97},
+{f:446.10,t:'PMR446 voice',p:-52,s:'ok',bw:'12.5 kHz',mod:'NFM',conf:95},
+{f:455.40,t:'Business radio',p:-58,s:'un',bw:'12.5 kHz',mod:'4FSK',conf:71},
+{f:462.56,t:'FRS / GMRS',p:-61,s:'ok',bw:'12.5 kHz',mod:'NFM',conf:93},
+{f:468.30,t:'Telemetry',p:-57,s:'un',bw:'50 kHz',mod:'GFSK',conf:68},
+{f:479.00,t:'Wideband data',p:-70,s:'un',bw:'1.2 MHz',mod:'OFDM-like',conf:55},
+{f:487.05,t:'Unknown emitter',p:-41,s:'al',bw:'180 kHz',mod:'Unclassified',conf:87}];
+SG.forEach(s=>{s.p0=s.p;s.bin=(s.f-400)/100*(B-1);s.w=s.bw.includes('MHz')?3:1.3;s.found=false;s.first=null;s.amp=.5});
+const L={ok:'Known',un:'Review',al:'Alert'};
+const T=[{id:'T-01',t:'Wi-Fi router',r:1.1,b:40,k:0},{id:'T-02',t:'FM link',r:2.4,b:130,k:0},{id:'T-03',t:'Cell tower',r:3.3,b:215,k:0},{id:'T-04',t:'Telemetry burst',r:2.1,b:300,k:1},{id:'T-05',t:'Unknown emitter',r:3.7,b:75,k:1},{id:'T-06',t:'Drone control link',r:2.8,b:165,k:2},{id:'T-07',t:'Wideband jammer',r:3.6,b:260,k:2},{id:'T-08',t:'Rogue transmitter',r:4.6,b:345,k:2},{id:'T-09',t:'Bluetooth beacon',r:.7,b:200,k:0}];
+T.forEach((o,i)=>{o.ph=i*1.7;o.sp=(Math.random()-.5)*.3;o.last=Date.now()-20000;o.rev=false});
+const KN=['Known','Unknown','Danger'],KC=['--gr','--am','--rd'],KT=['ok','un','al'];
+
+/* state */
+let state='idle',scan=null,NF=-97,sweepDur=clamp(+store.get('sk-sweep',10),5,30)*1000,selSig=null,selTgt=null,selHist=null,flt='all',lastEv=0,cur='dashboard';
+let rfSocket=null,rfConnected=false,rfLastPacket=0,rfPackets=0;
+const LOG=[['','System ready · receivers on standby'],['','Press Start Live Scan to begin']];
+let HIST=store.get('sk-hist',[]);if(!Array.isArray(HIST))HIST=[];
+const pickS=ix=>ix.map(i=>({f:SG[i].f,t:SG[i].t,p:SG[i].p0,s:SG[i].s}));
+const EX=[
+{id:'S-0003',ex:1,start:Date.now()-3*3600e3,dur:312000,done:true,sig:pickS([0,1,2,4,5,7]),tgt:7,al:2,noise:-97,snr:56},
+{id:'S-0002',ex:1,start:Date.now()-27*3600e3,dur:95000,done:false,sig:pickS([1,2,4]),tgt:4,al:0,noise:-96,snr:48},
+{id:'S-0001',ex:1,start:Date.now()-74*3600e3,dur:640000,done:true,sig:pickS([0,1,2,3,4,5,6,7]),tgt:9,al:5,noise:-98,snr:57}];
+const HL=()=>HIST.length?HIST:EX;
+
+function ev(c,m){LOG.unshift([c,m,Date.now()]);if(LOG.length>40)LOG.pop();const b=$('#lg');b.innerHTML=LOG.slice(0,8).map(e=>`<div class="ev-${e[0]}">${e[2]?fmtT(e[2])+'  ':''}${esc(e[1])}</div>`).join('')}
+function toast(m,k,act){const e=$('#toast');e.className='toast '+(k||'');e.textContent='';const s=document.createElement('span');s.textContent=m;e.append(s);if(act){const b=document.createElement('button');b.type='button';b.textContent=act.l;b.onclick=()=>{act.f();e.hidden=true};e.append(b)}e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>{e.hidden=true},5200)}
+
+/* realistic textured Earth globe */
+const G=$('#globe');let g={x:G.getContext('2d'),w:0,h:0};
+const earthImg={};/* stylized globe: no real Earth image is loaded */
+let earthTex=null,earthPixels=null,earthTW=0,earthTH=0,earthFailed=false;
+earthImg.onload=()=>{
+  try{
+    const tc=document.createElement('canvas');tc.width=1024;tc.height=512;
+    const tx=tc.getContext('2d',{willReadFrequently:true});tx.drawImage(earthImg,0,0,1024,512);
+    earthPixels=tx.getImageData(0,0,1024,512).data;earthTW=1024;earthTH=512;earthTex=tc;
+  }catch(e){earthFailed=true;earthTex=earthImg}
+};
+earthImg.onerror=()=>{earthFailed=true};
+const P=[];const N=2600;for(let i=0;i<N;i++){const y=1-2*(i+.5)/N,r=Math.sqrt(1-y*y),t=i*2.399963,x=Math.cos(t)*r,z=Math.sin(t)*r;const v=Math.sin(x*3.1+1)+Math.sin(y*4.3)+Math.sin(z*3.7+2)+Math.sin(x*7+y*5)*.5;P.push({x,y,z,land:v>-.1})}
+const rotY=(p,a)=>({x:p.x*Math.cos(a)+p.z*Math.sin(a),y:p.y,z:-p.x*Math.sin(a)+p.z*Math.cos(a)});
+const rotX=(p,a)=>({x:p.x,y:p.y*Math.cos(a)-p.z*Math.sin(a),z:p.y*Math.sin(a)+p.z*Math.cos(a)});
+const TILT=.12;
+const sats=[...Array(6)].map((_,i)=>({r:1.22+i*.06,inc:.5+i*.45,node:i*1.1,sp:.4+i*.07,ph:i*1.3}));
+let pings=[],t0=performance.now(),lastP=0;
+function sp(){const la=(Math.random()-.5)*2.2,lo=Math.random()*6.28;return{x:Math.cos(la)*Math.cos(lo),y:Math.sin(la),z:Math.cos(la)*Math.sin(lo),b:performance.now(),c:Math.random()<.3?'--rd':'--am'}}
+const earthFrame=document.createElement('canvas'),ef=earthFrame.getContext('2d',{willReadFrequently:true});
+function drawEarthTexture(cx,cy,R,angle){
+  const size=Math.max(180,Math.min(360,Math.round(R*2.1)));
+  if(earthFrame.width!==size){earthFrame.width=size;earthFrame.height=size}
+  if(earthPixels){
+    const out=ef.createImageData(size,size),d=out.data,half=(size-1)/2;
+    const ca=Math.cos(angle),sa=Math.sin(angle),ct=Math.cos(TILT),st=Math.sin(TILT);
+    for(let py=0;py<size;py++)for(let px=0;px<size;px++){
+      const nx=(px-half)/half,ny=(half-py)/half,rr=nx*nx+ny*ny,idx=(py*size+px)*4;
+      if(rr>1){d[idx+3]=0;continue}
+      const nz=Math.sqrt(1-rr);
+      let xx=nx*ca+nz*sa,zz=-nx*sa+nz*ca,yy=ny;
+      const y2=yy*ct-zz*st,z2=yy*st+zz*ct;
+      const lon=Math.atan2(z2,xx),lat=Math.asin(Math.max(-1,Math.min(1,y2)));
+      let u=((lon/(Math.PI*2)+.5)*earthTW)|0,v=((.5-lat/Math.PI)*earthTH)|0;
+      u=(u%earthTW+earthTW)%earthTW;v=Math.max(0,Math.min(earthTH-1,v));
+      const si=(v*earthTW+u)*4;
+      const light=Math.max(.22,Math.min(1.18,.42+.72*(nx*-.48+ny*.55+nz*.75)));
+      const limb=Math.max(.48,Math.min(1,(nz+.18)/1.05));
+      d[idx]=Math.min(255,earthPixels[si]*light*limb);
+      d[idx+1]=Math.min(255,earthPixels[si+1]*light*limb);
+      d[idx+2]=Math.min(255,earthPixels[si+2]*light*limb);
+      d[idx+3]=255;
+    }
+    ef.putImageData(out,0,0);
+    xdrawEarth(cx,cy,R,size);
+  }else if(earthTex){
+    const ctx=g.x;ctx.save();ctx.beginPath();ctx.arc(cx,cy,R,0,Math.PI*2);ctx.clip();
+    ctx.translate(cx,cy);ctx.rotate(0);ctx.drawImage(earthTex,-R,-R,R*2,R*2);ctx.restore();
+    const shade=ctx.createRadialGradient(cx-R*.35,cy-R*.35,R*.05,cx,cy,R*1.1);
+    shade.addColorStop(0,'rgba(255,255,255,.12)');shade.addColorStop(.62,'rgba(0,10,28,.02)');shade.addColorStop(1,'rgba(0,5,18,.72)');
+    ctx.fillStyle=shade;ctx.beginPath();ctx.arc(cx,cy,R,0,Math.PI*2);ctx.fill();
+  }else{
+    const ctx=g.x;
+    const grad=ctx.createRadialGradient(cx-R*.35,cy-R*.35,R*.08,cx,cy,R);
+    grad.addColorStop(0,'#2a86e8');grad.addColorStop(.5,'#0b3f9a');grad.addColorStop(1,'#010822');
+    ctx.fillStyle=grad;ctx.beginPath();ctx.arc(cx,cy,R,0,Math.PI*2);ctx.fill();
+    for(const p of P){const q=rotX(rotY(p,angle),TILT);if(q.z<0)continue;ctx.globalAlpha=(.2+q.z*.7)*(p.land?1:.2);ctx.fillStyle=p.land?'#3fe39a':'#3a8cff';ctx.fillRect(cx+q.x*R,cy-q.y*R,1.7,1.7)}ctx.globalAlpha=1;
+  }
+}
+function xdrawEarth(cx,cy,R,size){
+  const ctx=g.x;ctx.save();ctx.beginPath();ctx.arc(cx,cy,R,0,Math.PI*2);ctx.clip();ctx.drawImage(earthFrame,cx-R,cy-R,R*2,R*2);ctx.restore();
+}
+function drawGlobe(now){const{x,w,h}=g;if(w<10)return;const run=state!=='idle',t=(now-t0)/1000,cx=w>800?w*.62:w/2,cy=h*(w>800?.5:.64),R=Math.min(w*(w>800?.27:.36),h*.36),cyan=css('--cy'),gr=css('--gr');
+x.clearRect(0,0,w,h);
+let a=x.createRadialGradient(cx,cy,R*.9,cx,cy,R*1.55);a.addColorStop(0,rgba(cyan,run?.32:.2));a.addColorStop(1,rgba(cyan,0));x.fillStyle=a;x.beginPath();x.arc(cx,cy,R*1.55,0,7);x.fill();
+const sa=RM?1:t*(run?.075:.035);
+x.save();x.shadowColor='rgba(0,190,255,.38)';x.shadowBlur=24;drawEarthTexture(cx,cy,R,sa);x.restore();
+const atm=x.createRadialGradient(cx,cy,R*.88,cx,cy,R*1.12);atm.addColorStop(0,'rgba(0,0,0,0)');atm.addColorStop(.78,'rgba(20,170,255,.02)');atm.addColorStop(.94,'rgba(48,190,255,.25)');atm.addColorStop(1,'rgba(40,160,255,0)');
+x.fillStyle=atm;x.beginPath();x.arc(cx,cy,R*1.12,0,7);x.fill();
+x.strokeStyle=cyan;x.globalAlpha=.48;x.lineWidth=1.1;x.beginPath();x.arc(cx,cy,R,0,7);x.stroke();x.globalAlpha=1;
+x.lineWidth=.6;x.strokeStyle=cyan;x.globalAlpha=.16;for(let k=-2;k<=2;k++){x.beginPath();const la=k*.5,rr=Math.cos(la);x.ellipse(cx,cy-Math.sin(la)*R*Math.cos(TILT),rr*R,rr*R*Math.sin(TILT),0,0,7);x.stroke()}x.globalAlpha=1;
+for(const s of sats){const f=th=>{let p={x:Math.cos(th)*s.r,y:0,z:Math.sin(th)*s.r};p=rotX(p,s.inc);p=rotY(p,s.node);return rotX(p,TILT)};
+x.strokeStyle=cyan;x.lineWidth=.7;x.globalAlpha=.18;x.beginPath();let pen=false;for(let i=0;i<=120;i++){const q=f(i/120*6.2832);const hid=q.z<0&&Math.hypot(q.x,q.y)<1;if(hid){pen=false;continue}const X=cx+q.x*R,Y=cy-q.y*R;pen?x.lineTo(X,Y):x.moveTo(X,Y);pen=true}x.stroke();x.globalAlpha=1;
+const q=f((RM?0:t)*s.sp+s.ph);if(!(q.z<0&&Math.hypot(q.x,q.y)<1)){x.fillStyle='#fff';x.shadowColor=cyan;x.shadowBlur=10;x.fillRect(cx+q.x*R-2,cy-q.y*R-2,4,4);x.shadowBlur=0}}
+if(run){
+ if(now-lastP>1400){pings.push(sp());if(pings.length>6)pings.shift();lastP=now}
+ for(const p of pings){const q=rotX(rotY(p,sa),TILT);if(q.z<.05)continue;const age=(now-p.b)/1000,col=css(p.c);x.strokeStyle=col;x.fillStyle=col;x.globalAlpha=Math.max(0,1-age/3);x.lineWidth=1.5;x.beginPath();x.arc(cx+q.x*R,cy-q.y*R,4+age*14,0,7);x.stroke();x.globalAlpha=1;x.beginPath();x.arc(cx+q.x*R,cy-q.y*R,3,0,7);x.fill()}
+ const sw=RM?0:t*1.1;for(let k=0;k<26;k++){x.fillStyle=gr;x.globalAlpha=(1-k/26)*.12;x.beginPath();x.moveTo(cx,cy);x.arc(cx,cy,R*1.32,sw-k*.035-.035,sw-k*.035);x.fill()}
+ x.globalAlpha=.55;x.strokeStyle=gr;x.lineWidth=1.2;x.beginPath();x.moveTo(cx,cy);x.lineTo(cx+Math.cos(sw)*R*1.32,cy+Math.sin(sw)*R*1.32);x.stroke();
+ x.globalAlpha=.2;x.lineWidth=.8;for(const m of[1.1,1.32]){x.beginPath();x.arc(cx,cy,R*m,0,7);x.stroke()}x.globalAlpha=1}}
+/* spectrum + waterfall */
+const S1=$('#spec'),S2=$('#spec2');let s1={x:S1.getContext('2d'),w:0,h:0},s2={x:S2.getContext('2d'),w:0,h:0};
+const V=new Array(B).fill(.1),H=new Array(B).fill(.1);
+const wfs=[$('#wf'),$('#wf2')].map(c=>c.getContext('2d')),buf=document.createElement('canvas');buf.width=160;buf.height=64;const bx=buf.getContext('2d');
+function wfClear(){bx.fillStyle='#000';bx.fillRect(0,0,160,64);wfs.forEach(w=>w.drawImage(buf,0,0))}wfClear();
+let wt=0;
+
+function specUpdate(now){
+ if($('#scanMode').value==='real')return;
+ const t=now/1000,run=state!=='idle';
+ for(let i=0;i<B;i++){let v=.07+Math.random()*.05;if(run)SG.forEach(sg=>{if(sg.found){const c=sg.bin+Math.sin(t*.4+sg.bin)*.35;v+=sg.amp*Math.exp(-Math.pow((i-c)/sg.w,2))*(.85+.15*Math.random())}});V[i]+=(v-V[i])*.45;H[i]=run?Math.max(V[i],H[i]-.004):V[i]}
+ if(run&&now-wt>90){wt=now;bx.drawImage(buf,0,1);const im=bx.createImageData(B,1);V.forEach((v,i)=>{const u=Math.min(1,v*1.1);im.data.set([Math.max(0,Math.min(255,(u-.45)*460)),Math.max(0,Math.min(255,(u-.1)*320)),Math.min(255,50+u*(u<.6?330:90)),255],i*4)});bx.putImageData(im,0,0);wfs.forEach(w=>w.drawImage(buf,0,0))}}
+function drawSpec(o,now){const{x,w,h}=o;if(w<10)return;const run=state!=='idle',fs=w>600?11:9;
+ x.clearRect(0,0,w,h);x.strokeStyle=css('--line');x.lineWidth=1;for(let i=1;i<5;i++){x.beginPath();x.moveTo(0,h*i/5);x.lineTo(w,h*i/5);x.stroke();x.beginPath();x.moveTo(w*i/5,0);x.lineTo(w*i/5,h);x.stroke()}
+ x.fillStyle=css('--mut');x.font=fs+'px Inter,sans-serif';['−40','−60','−80','−100'].forEach((l,i)=>x.fillText(l+' dBm',3,h*(i+1)/5-3));['400','425','450','475','500 MHz'].forEach((l,i)=>x.fillText(l,i===0?3:i===4?w-fs*5:w*i/4-8,h-3));
+ const cyan=css('--cy'),Y=v=>h-4-Math.min(v,1)*(h-10);
+ x.beginPath();x.moveTo(0,h);V.forEach((v,i)=>x.lineTo(i/(B-1)*w,Y(v)));x.lineTo(w,h);const gd=x.createLinearGradient(0,0,0,h);gd.addColorStop(0,rgba(cyan,.5));gd.addColorStop(1,rgba(cyan,0));x.fillStyle=gd;x.fill();
+ x.beginPath();V.forEach((v,i)=>i?x.lineTo(i/(B-1)*w,Y(v)):x.moveTo(0,Y(v)));x.strokeStyle=cyan;x.lineWidth=1.5;x.stroke();
+ if(run){x.beginPath();H.forEach((v,i)=>i?x.lineTo(i/(B-1)*w,Y(v)):x.moveTo(0,Y(v)));x.strokeStyle=css('--am');x.globalAlpha=.6;x.lineWidth=1;x.stroke();x.globalAlpha=1;
+  x.fillStyle=css('--am');x.font=fs+'px Inter,sans-serif';SG.forEach(sg=>{if(!sg.found)return;const c=Math.round(sg.bin);x.fillText(sg.f.toFixed(1),clamp(c/(B-1)*w-12,2,w-34),Math.max(11,Y(V[c])-6))})}
+ if(state==='sweeping'){const px=clamp((now-scan.sw0)/sweepDur,0,1)*w;x.strokeStyle=css('--gr');x.lineWidth=1.5;x.beginPath();x.moveTo(px,0);x.lineTo(px,h);x.stroke()}
+ if(!run){x.fillStyle=css('--mut');x.font='600 '+(fs+2)+'px Inter,sans-serif';x.textAlign='center';x.fillText('Standby · press Start Live Scan',w/2,h*.4);x.textAlign='left'}}
+
+/* signals tables */
+function sigRows(){const f=SG.filter(s=>s.found);
+ $('#tb').innerHTML=f.length?f.slice().sort((a,b)=>(({al:0,un:1,ok:2}[a.s])-({al:0,un:1,ok:2}[b.s]) || b.p-a.p)).slice(0,6).map(r=>`<tr><td>${r.f.toFixed(2)}</td><td>${esc(r.t)}</td><td>${r.p}</td><td><span class="tg ${r.s}">${L[r.s]}</span></td></tr>`).join(''):`<tr><td class="empty" colspan="4">${state==='idle'?'No scan running. Press Start Live Scan to detect signals.':'Sweeping… signals appear as the scan reaches them.'}</td></tr>`;
+ const rank={al:0,un:1,ok:2};const fl=f.filter(s=>flt==='all'||s.s===flt).slice().sort((a,b)=>rank[a.s]-rank[b.s] || b.p-a.p);
+ $('#tb2').innerHTML=fl.length?fl.map(r=>`<tr data-i="${r.f}" class="${selSig===r.f?'sel':''}"><td>${r.f.toFixed(2)}</td><td>${esc(r.t)}</td><td>${r.p}</td><td>${r.bw}</td><td>${esc(r.mod)}</td><td>${r.conf}%</td><td>${fmtT(r.first)}</td><td><span class="tg ${r.s}">${L[r.s]}</span></td></tr>`).join(''):`<tr><td class="empty" colspan="8">${state==='idle'?'No signals yet. Start a scan from the Dashboard or press Start Live Scan.':'No signals match this filter yet.'}</td></tr>`;
+ const sg=SG.find(s=>s.found&&s.f===selSig);
+ $('#sdet').innerHTML=sg?`<dl class="dl"><dt>Frequency</dt><dd>${sg.f.toFixed(2)} MHz</dd><dt>Type</dt><dd>${esc(sg.t)}</dd><dt>Power</dt><dd>${sg.p} dBm</dd><dt>Bandwidth</dt><dd>${sg.bw}</dd><dt>Modulation</dt><dd>${esc(sg.mod)}</dd><dt>Confidence</dt><dd>${sg.conf}%</dd><dt>First seen</dt><dd>${fmtT(sg.first)}</dd><dt>Status</dt><dd><span class="tg ${sg.s}">${L[sg.s]}</span></dd></dl>`:'<p style="color:var(--mut);margin:0">Select a signal in the table to see its details.</p>'}
+$('#tb2').onclick=e=>{const tr=e.target.closest('tr');if(tr&&tr.dataset.i){selSig=+tr.dataset.i;sigRows()}};
+$('#chips').onclick=e=>{const b=e.target.closest('[data-f]');if(!b)return;flt=b.dataset.f;$$('#chips .chip').forEach(c=>c.classList.toggle('on',c===b));sigRows()};
+function acard(){const a=SG.find(s=>s.found&&s.s==='al'),e=$('#ac-card');e.hidden=!a;if(a)$('#ac-tx').textContent=`${a.f.toFixed(2)} MHz · ${a.p} dBm · Confidence ${a.conf}%`}
+
+/* radar + alerts */
+const RC=$('#rad');let RD={x:RC.getContext('2d'),w:0,h:0},AC=null,lo=2,hi=4;
+const thr=o=>Math.max(0,Math.min(99,Math.round([12,45,82][o.k]+(5-o.r)*3+Math.sin(o.ph)*4)));
+const inr=o=>o.rev&&o.r>=lo&&o.r<=hi,brg=o=>Math.round(o.b)%360;
+function beep(){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();AC.resume();[0,.25,.5].forEach(d=>{const o=AC.createOscillator(),gn=AC.createGain();o.frequency.value=d===.25?660:880;o.connect(gn);gn.connect(AC.destination);gn.gain.value=.08;o.start(AC.currentTime+d);o.stop(AC.currentTime+d+.18)})}catch(e){}}
+function alertT(o,auto){const ch=[['sms','SMS'],['em','Email'],['sir','Siren'],['pu','Push']].filter(c=>$('#c-'+c[0]).checked);if(!ch.length){toast('Select at least one alert channel');return}
+ ch.forEach(c=>ev('al',`${auto?'AUTO ':''}ALERT → ${c[1]} · ${o.t} · ${o.r.toFixed(1)} km @ ${brg(o)}°`));
+ if(scan){scan.alerts++;$('#ac').textContent=scan.alerts}
+ if($('#c-sir').checked)beep();
+ if($('#c-pu').checked){try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}}
+ toast(`Alert sent: ${o.t} · ${o.r.toFixed(1)} km · ${brg(o)}° (${ch.map(c=>c[1]).join(', ')}). SMS and Email are simulated in this demo.`,'al');o.last=Date.now()}
+function trows(){const L2=T.filter(inr).sort((a,b)=>thr(b)-thr(a));$('#tc').textContent=L2.length+' found';
+ $('#tt').innerHTML=L2.map(o=>`<tr data-i="${o.id}" class="${selTgt===o.id?'sel':''}"><td>${o.id}</td><td>${esc(o.t)}</td><td>${o.r.toFixed(1)}</td><td>${brg(o)}°</td><td><span class="tg ${KT[o.k]}">${thr(o)}% ${KN[o.k]}</span></td></tr>`).join('')||`<tr><td class="empty" colspan="5">${state==='idle'?'No scan running. Press Start Live Scan to find targets.':'No targets in this range yet.'}</td></tr>`;
+ $('#sd-tgt').textContent=L2.length;
+ if(state!=='idle'&&$('#auto').checked)L2.forEach(o=>{if(o.k===2&&thr(o)>=70&&Date.now()-o.last>25000)alertT(o,true)})}
+$('#tt').onclick=e=>{const tr=e.target.closest('tr');if(tr&&tr.dataset.i){selTgt=tr.dataset.i;trows()}};
+function rng(){lo=Math.min(+$('#r1').value,+$('#r2').value);hi=Math.max(+$('#r1').value,+$('#r2').value);$('#v1').textContent=$('#r1').value;$('#v2').textContent=$('#r2').value;$('#rng').textContent=lo+'–'+hi+' km';trows()}
+$('#r1').oninput=rng;$('#r2').oninput=rng;
+$('#send').onclick=()=>{if(state==='idle'){toast('Start a scan first so there are targets to alert on.');return}const o=T.find(x=>x.id===selTgt&&inr(x))||T.filter(inr).sort((a,b)=>thr(b)-thr(a))[0];o?alertT(o,false):toast('No targets in range')};
+const geo=()=>({cx:RD.w/2,cy:RD.h/2,k:(Math.min(RD.w,RD.h)/2-22)/5});
+const pos=o=>{const q=geo(),a=(o.b-90)*Math.PI/180;return[q.cx+Math.cos(a)*o.r*q.k,q.cy+Math.sin(a)*o.r*q.k]};
+RC.onclick=e=>{const r=RC.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top;let best=null,bd=24;T.forEach(o=>{if(!o.rev)return;const p=pos(o),d=Math.hypot(p[0]-px,p[1]-py);if(d<bd){bd=d;best=o}});if(best){selTgt=best.id;trows()}};
+function drawRadarOld(now){const{x,w,h}=RD;if(w<10)return;const{cx,cy,k}=geo(),t=now/1000,run=state!=='idle',sw=(RM?0:t)*1.3,cyan=css('--cy'),mut=css('--mut'),ln=css('--line');
+ if(run&&$('#scanMode').value!=='real')T.forEach(o=>{o.r=Math.max(.6,Math.min(4.8,o.r+Math.sin(t*.3+o.ph)*.0008));o.b=(o.b+o.sp*.02+360)%360});
+ x.clearRect(0,0,w,h);
+ x.fillStyle=rgba(cyan,.1);x.beginPath();x.arc(cx,cy,hi*k,0,7);x.arc(cx,cy,lo*k,0,7,true);x.fill();
+ x.strokeStyle=ln;x.lineWidth=1;x.fillStyle=mut;x.font='11px Inter,sans-serif';for(let i=1;i<=5;i++){x.beginPath();x.arc(cx,cy,i*k,0,7);x.stroke();x.fillText(i+' km',cx+4,cy-i*k+12)}
+ x.beginPath();x.moveTo(cx-5*k,cy);x.lineTo(cx+5*k,cy);x.moveTo(cx,cy-5*k);x.lineTo(cx,cy+5*k);x.stroke();
+ [['N',0,-1],['E',1,0],['S',0,1],['W',-1,0]].forEach(c=>x.fillText(c[0],cx+c[1]*(5*k+10)-3,cy+c[2]*(5*k+10)+3));
+ if(run){for(let j=0;j<30;j++){x.fillStyle=cyan;x.globalAlpha=(1-j/30)*.2;x.beginPath();x.moveTo(cx,cy);x.arc(cx,cy,5*k,sw-j*.03-.03,sw-j*.03);x.fill()}
+  x.globalAlpha=.7;x.strokeStyle=cyan;x.lineWidth=1.2;x.beginPath();x.moveTo(cx,cy);x.lineTo(cx+Math.cos(sw)*5*k,cy+Math.sin(sw)*5*k);x.stroke();x.globalAlpha=1}
+ x.fillStyle=css('--tx');x.beginPath();x.arc(cx,cy,4,0,7);x.fill();x.fillText('YOU',cx+7,cy+14);
+ T.forEach(o=>{if(!o.rev)return;const p=pos(o),c=css(KC[o.k]),on=inr(o),a=(o.b-90)*Math.PI/180,df=((sw-a)%(2*Math.PI)+2*Math.PI)%(2*Math.PI),lit=Math.max(0,1-df/1.6);
+  x.globalAlpha=on?.55+.45*lit:.22;x.fillStyle=c;x.beginPath();x.arc(p[0],p[1],o.k===2?5:4,0,7);x.fill();
+  if(o.k===2&&on){const ph=(t*1.2+o.ph)%1;x.strokeStyle=c;x.globalAlpha=1-ph;x.beginPath();x.arc(p[0],p[1],6+ph*16,0,7);x.stroke()}
+  x.globalAlpha=on?.9:.3;x.fillStyle=mut;x.fillText(o.id,p[0]+8,p[1]+3);
+  if(selTgt===o.id){x.globalAlpha=1;x.strokeStyle=css('--tx');x.beginPath();x.arc(p[0],p[1],11,0,7);x.stroke()}
+  x.globalAlpha=1});
+ if(!run){x.fillStyle=mut;x.font='600 13px Inter,sans-serif';x.textAlign='center';x.fillText('Standby · press Start Live Scan',cx,cy+5*k*.55+20);x.textAlign='left'}}
+
+function drawRadar(now){const{x,w,h}=RD;if(w<10)return;const{cx,cy,k}=geo(),t=now/1000,run=state!=='idle',sw=(RM?0:t)*1.3,G=css('--gr'),cyan=css('--cy'),red=css('--rd'),R=5*k,PI=Math.PI;
+ if(run&&$('#scanMode').value!=='real')T.forEach(o=>{o.r=Math.max(.6,Math.min(4.8,o.r+Math.sin(t*.3+o.ph)*.0008));o.b=(o.b+o.sp*.02+360)%360});
+ x.clearRect(0,0,w,h);
+ const bg=x.createRadialGradient(cx,cy,0,cx,cy,R*1.04);bg.addColorStop(0,'rgba(6,46,50,.9)');bg.addColorStop(.7,'rgba(2,20,30,.92)');bg.addColorStop(1,'rgba(1,8,16,.96)');x.fillStyle=bg;x.beginPath();x.arc(cx,cy,R*1.03,0,7);x.fill();
+ x.fillStyle=rgba(red,.1);x.beginPath();x.arc(cx,cy,hi*k,0,7);x.arc(cx,cy,lo*k,0,7,true);x.fill();
+ x.lineWidth=1;x.strokeStyle=rgba(red,.5);x.setLineDash([4,5]);[lo,hi].forEach(v=>{x.beginPath();x.arc(cx,cy,v*k,0,7);x.stroke()});x.setLineDash([]);
+ x.font='10px ui-monospace,Menlo,monospace';for(let i=1;i<=5;i++){x.strokeStyle=rgba(G,i===5?.7:.25);x.lineWidth=i===5?1.6:1;x.beginPath();x.arc(cx,cy,i*k,0,7);x.stroke();x.fillStyle=rgba(G,.75);x.fillText(i+' km',cx+4,cy-i*k+11)}
+ x.lineWidth=1;x.strokeStyle=rgba(G,.16);for(let a=0;a<12;a++){const th=a*PI/6;x.beginPath();x.moveTo(cx,cy);x.lineTo(cx+Math.cos(th)*R,cy+Math.sin(th)*R);x.stroke()}
+ x.strokeStyle=rgba(G,.65);for(let d=0;d<360;d+=5){const th=(d-90)*PI/180,l=d%30===0?10:5;x.beginPath();x.moveTo(cx+Math.cos(th)*R,cy+Math.sin(th)*R);x.lineTo(cx+Math.cos(th)*(R+l),cy+Math.sin(th)*(R+l));x.stroke()}
+ x.fillStyle=rgba(G,.95);x.font='600 10px ui-monospace,Menlo,monospace';x.textAlign='center';for(let d=0;d<360;d+=90){const th=(d-90)*PI/180;x.fillText('NESW'[d/90],cx+Math.cos(th)*(R+17),cy+Math.sin(th)*(R+17)+4)}x.textAlign='left';
+ if(run){if(x.createConicGradient){const span=1.3,cg=x.createConicGradient(sw-span,cx,cy),f=span/(2*PI);cg.addColorStop(0,rgba(G,0));cg.addColorStop(f,rgba(G,.42));cg.addColorStop(Math.min(.999,f+.002),rgba(G,0));cg.addColorStop(1,rgba(G,0));x.fillStyle=cg;x.beginPath();x.arc(cx,cy,R,0,7);x.fill()}else{for(let j=0;j<30;j++){x.fillStyle=G;x.globalAlpha=(1-j/30)*.2;x.beginPath();x.moveTo(cx,cy);x.arc(cx,cy,R,sw-j*.04-.04,sw-j*.04);x.fill()}x.globalAlpha=1}
+  x.strokeStyle=G;x.lineWidth=1.8;x.shadowColor=G;x.shadowBlur=12;x.beginPath();x.moveTo(cx,cy);x.lineTo(cx+Math.cos(sw)*R,cy+Math.sin(sw)*R);x.stroke();x.shadowBlur=0}
+ let nT=0,nA=0;
+ T.forEach(o=>{if(!o.rev)return;nT++;const p=pos(o),c=css(KC[o.k]),on=inr(o);if(on)nA++;const a=(o.b-90)*PI/180,df=((sw-a)%(2*PI)+2*PI)%(2*PI),lit=run?Math.max(0,1-df/1.8):1;
+  if(run){x.fillStyle=c;for(let j=1;j<=6;j++){const th=(o.b-o.sp*.16*j-90)*PI/180;x.globalAlpha=(on?.4:.15)*(1-j/7);x.beginPath();x.arc(cx+Math.cos(th)*o.r*k,cy+Math.sin(th)*o.r*k,2.6-j*.25,0,7);x.fill()}}
+  x.globalAlpha=on?.6+.4*lit:.3;x.fillStyle=c;x.shadowColor=c;x.shadowBlur=on?14:6;x.beginPath();x.arc(p[0],p[1],o.k===2?5:4,0,7);x.fill();x.shadowBlur=0;
+  if(o.k===2&&on){const ph=(t*1.2+o.ph)%1,s=11+Math.sin(t*4)*1.5;x.strokeStyle=c;x.globalAlpha=1-ph;x.lineWidth=1.4;x.beginPath();x.arc(p[0],p[1],6+ph*18,0,7);x.stroke();x.globalAlpha=.95;x.lineWidth=1.6;[[-1,-1],[1,-1],[1,1],[-1,1]].forEach(q=>{x.beginPath();x.moveTo(p[0]+q[0]*s,p[1]+q[1]*(s-5));x.lineTo(p[0]+q[0]*s,p[1]+q[1]*s);x.lineTo(p[0]+q[0]*(s-5),p[1]+q[1]*s);x.stroke()})}
+  x.globalAlpha=on?.95:.4;x.font='600 10px ui-monospace,Menlo,monospace';x.fillStyle=c;x.fillText(o.id,p[0]+10,p[1]-2);x.fillStyle=rgba(G,.85);x.font='9px ui-monospace,Menlo,monospace';x.fillText(o.r.toFixed(1)+'km '+brg(o)+'\u00b0',p[0]+10,p[1]+9);
+  if(selTgt===o.id){x.globalAlpha=1;x.strokeStyle=css('--tx');x.lineWidth=1.2;x.beginPath();x.arc(p[0],p[1],13,0,7);x.stroke()}
+  x.globalAlpha=1});
+ x.fillStyle=cyan;x.shadowColor=cyan;x.shadowBlur=10;x.beginPath();x.moveTo(cx,cy-6);x.lineTo(cx+5,cy);x.lineTo(cx,cy+6);x.lineTo(cx-5,cy);x.closePath();x.fill();x.shadowBlur=0;x.font='600 10px ui-monospace,Menlo,monospace';x.fillText('YOU',cx+9,cy+15);
+ x.font='600 10px ui-monospace,Menlo,monospace';x.fillStyle=rgba(G,.9);x.fillText('RADAR \u00b7 5 KM',12,18);x.fillText('TRACKS '+nT,12,32);x.textAlign='right';x.fillStyle=nA?red:rgba(G,.9);x.fillText(nA?'\u26a0 '+nA+' IN ALERT BAND':'ALERT BAND CLEAR',w-12,18);x.fillStyle=rgba(G,.9);x.fillText(run?'SCANNING':'STANDBY',w-12,32);x.textAlign='left';
+ if(!run){x.fillStyle=rgba(G,.85);x.font='600 13px Inter,sans-serif';x.textAlign='center';x.fillText('Standby \u00b7 press Start Live Scan',cx,cy+R*.55+20);x.textAlign='left'}}
+
+/* real RF bridge + scan control */
+function rfStatus(msg,kind){const e=$('#rfStatus');if(e){e.textContent=msg;e.className='rfstatus '+(kind||'')}const title=$('#hardwareStateTitle'),body=$('#hardwareStateText'),pill=$('#hardwareStatePill');if(title&&body&&pill){if(kind==='ok'){title.textContent='RECEIVER CONNECTED';body.textContent='RF bridge connection established. Waiting for actual spectrum measurements; this does not confirm a drone.';pill.textContent='BRIDGE ONLINE'}else if(kind==='bad'){title.textContent='RECEIVER DISCONNECTED';body.textContent='No live RF measurements are available. Check the SDR receiver and RF bridge.';pill.textContent='OFFLINE'}else{title.textContent='DEMO MODE ACTIVE';body.textContent='Simulated data only. Connect a compatible SDR receiver and RF bridge to display real RF measurements.';pill.textContent='SIMULATED'}}}
+function rfSend(obj){if(rfSocket&&rfSocket.readyState===WebSocket.OPEN)rfSocket.send(JSON.stringify(obj))}
+function beginRealScan(){
+ const nums=HIST.map(r=>+String(r.id).slice(2));const nid=Math.max(3,...nums)+1;
+ scan={id:'S-'+String(nid).padStart(4,'0'),start:Date.now(),sw0:performance.now(),alerts:0,done:false,real:true};
+ state='monitoring';SG.forEach(s=>{s.found=false;s.first=null});T.splice(0,T.length);V.fill(0);H.fill(0);wfClear();
+ LOG.length=0;pings=[];selSig=null;selTgt=null;lastEv=Date.now();
+ rfSend({type:'start',bandStartHz:400000000,bandStopHz:500000000,bins:B});
+ ev('ok','Real RF scan started · waiting for receiver measurements');render();sigRows();trows();acard();kpi();
+ $('#hp').textContent='Connected to RF bridge. Waiting for live receiver measurements.';
+}
+function rfConnect(){
+ const url=$('#rfUrl').value.trim();if(!/^wss?:\/\//i.test(url)){rfStatus('Enter a valid ws:// or wss:// address','bad');return}
+ if(!('WebSocket' in window)){rfStatus('WebSocket is not supported in this browser','bad');return}
+ if(rfSocket&&rfSocket.readyState===WebSocket.OPEN){rfStatus('Receiver already connected','ok');return}
+ try{
+  rfStatus('Connecting to '+url+' …');$('#rfConnect').disabled=true;
+  rfSocket=new WebSocket(url);
+  rfSocket.onopen=()=>{rfConnected=true;$('#rfConnect').disabled=false;rfStatus('Connected · waiting for receiver status','ok');$('#eng').textContent='RF bridge connected';ev('ok','RF bridge connected');if(state==='idle')beginRealScan()};
+  rfSocket.onmessage=e=>{try{const m=JSON.parse(e.data);handleRFMessage(m)}catch(err){ev('un','Ignored invalid RF message · expected JSON')}};
+  rfSocket.onerror=()=>{rfStatus('Connection error · check that the RF bridge is running','bad');$('#rfConnect').disabled=false};
+  rfSocket.onclose=()=>{rfConnected=false;$('#rfConnect').disabled=false;rfStatus('Disconnected · no live RF data','bad');if($('#scanMode').value==='real'&&state!=='idle'){$('#eng').textContent='RF bridge disconnected';$('#live').textContent='○ CONNECTION LOST';$('#live').className='';ev('al','RF bridge connection lost')}};
+ }catch(err){$('#rfConnect').disabled=false;rfStatus('Could not connect: '+err.message,'bad')}
+}
+function handleRFMessage(m){
+ if(!m||typeof m!=='object')return;rfLastPacket=Date.now();rfPackets++;
+ if(m.type==='status'){
+  const dev=m.device||m.receiver||'RF receiver';rfStatus('Connected · '+dev+' · '+rfPackets+' packets','ok');
+  $('#eng').textContent='Real RF · '+dev;const k=$('.k b');
+  const online=$$('.k b')[3];if(online)online.textContent='1 / 8';$('#k4n').textContent='Receiver connected';
+  if(m.noiseFloorDbm!=null)NF=Number(m.noiseFloorDbm);return;
+ }
+ if(m.type==='scan_state'){
+  if(m.state==='sweeping'||m.state==='monitoring'){state=m.state;render();kpi()}
+  if(m.state==='idle')stop();return;
+ }
+ if(m.type==='spectrum'){
+  const title=$('#hardwareStateTitle'),body=$('#hardwareStateText'),pill=$('#hardwareStatePill');if(title&&body&&pill){title.textContent='LIVE RF MEASUREMENTS';body.textContent='Spectrum data is arriving from the connected receiver. Signals are RF observations, not confirmed drone detections.';pill.textContent='LIVE DATA'}
+  const raw=m.powerDbm||m.valuesDbm||m.binsDbm;
+  if(Array.isArray(raw)&&raw.length){for(let i=0;i<B;i++){const src=raw[Math.round(i*(raw.length-1)/Math.max(1,B-1))];const db=Number(src);V[i]=Number.isFinite(db)?clamp((db+110)/80,0,1):0;H[i]=Math.max(H[i],V[i])}}
+  if(m.noiseFloorDbm!=null)NF=Number(m.noiseFloorDbm);
+  const startHz=Number(m.startHz??400000000),stopHz=Number(m.stopHz??500000000);
+  if(Number.isFinite(startHz)&&Number.isFinite(stopHz)&&stopHz>startHz){const a=startHz/1e6,b=stopHz/1e6;$('.rfstatus').textContent='Live RF data · '+a.toFixed(1)+'–'+b.toFixed(1)+' MHz · '+rfPackets+' packets'}
+  if(state==='idle'&&scan)state='monitoring';
+  if(Date.now()-wt>80){wt=Date.now();bx.drawImage(buf,0,1);const im=bx.createImageData(B,1);V.forEach((v,i)=>{const u=Math.min(1,v);im.data.set([Math.max(0,Math.min(255,(u-.35)*420)),Math.max(0,Math.min(255,(u-.12)*300)),Math.min(255,45+u*260),255],i*4)});bx.putImageData(im,0,0);wfs.forEach(w=>w.drawImage(buf,0,0))}
+  kpi();return;
+ }
+ if(m.type==='signals'&&Array.isArray(m.signals)){
+  SG.splice(0,SG.length);
+  m.signals.forEach((q,i)=>{const hz=Number(q.frequencyHz??q.freqHz),mhz=Number(q.frequencyMHz??q.frequency??(Number.isFinite(hz)?hz/1e6:NaN)),p=Number(q.powerDbm??q.power??-100);if(!Number.isFinite(mhz)||mhz<0||!Number.isFinite(p))return;
+   const st=String(q.status||q.classification||'un').toLowerCase();const status=(st==='known'||st==='ok')?'ok':(st==='alert'||st==='danger'||st==='al')?'al':'un';
+   const bwHz=Number(q.bandwidthHz);const bw=q.bandwidth|| (Number.isFinite(bwHz)?(bwHz>=1e6?(bwHz/1e6).toFixed(2)+' MHz':Math.round(bwHz/1000)+' kHz'):'—');
+   SG.push({f:mhz,t:String(q.label||q.type||'Unknown signal'),p:Math.round(p),s:status,bw,mod:String(q.modulation||'Unknown'),conf:clamp(Number(q.confidence??0),0,100),found:true,first:q.timestamp?new Date(q.timestamp).getTime():Date.now(),bin:(mhz-400)/100*(B-1),w:1.3,amp:.5,p0:Math.round(p)});
+  });
+  sigRows();acard();kpi();return;
+ }
+ if(m.type==='targets'&&Array.isArray(m.targets)){
+  T.splice(0,T.length,...m.targets.map((q,i)=>{const th=String(q.threat||q.classification||'unknown').toLowerCase();return{id:String(q.id||'RF-'+String(i+1).padStart(2,'0')),t:String(q.label||q.type||'RF emitter'),r:Math.max(0,Number(q.rangeKm??q.range??0)),b:(Number(q.bearingDeg??q.bearing??0)+360)%360,k:(th==='danger'||th==='high'||th==='critical')?2:(th==='review'||th==='medium'||th==='unknown')?1:0,ph:i,sp:0,last:Date.now(),rev:true}}).filter(q=>Number.isFinite(q.r)&&Number.isFinite(q.b)));
+  trows();return;
+ }
+ if(m.type==='alert'){ev('al',String(m.message||'Receiver reported an alert'));toast(String(m.message||'RF receiver alert'),'al')}
+}
+function render(){const run=state!=='idle';
+ $$('[data-scan]').forEach(b=>{b.textContent=run?'Stop Scan':'Start Live Scan';b.classList.toggle('stop',run)});
+ const lbl={idle:'Idle',sweeping:'Scanning',monitoring:'Monitoring'}[state]||state;
+ $('#stx').textContent=lbl;$('#dot').className='dot '+state;$('#sdst').textContent=lbl;$('#eng').textContent=run?(state==='sweeping'?'Scanning':($('#scanMode').value==='real'?'Real RF monitoring':'Monitoring')):'Standby';
+ $('#live').textContent=run?'● LIVE':'○ STANDBY';$('#live').className=run?'live':'';
+ $('#hp').textContent=$('#scanMode').value==='real'?(rfConnected?'Receiver connected · awaiting measured RF data. A detected signal is not automatically a drone.':'Real Scan Mode needs an SDR receiver and RF bridge. No receiver is currently connected.'):{idle:'Demo Mode: simulated 400–500 MHz spectrum and example targets. This is not a real-world drone detector.',sweeping:'Demo simulation: example signals and targets appear during the 400–500 MHz sweep.',monitoring:'Demo sweep complete. Simulated data remains on screen until you stop the demo.'}[state];
+ if($('#scanMode').value==='demo')rfStatus('Demo mode · simulated data only','');
+ $('#ac').textContent=scan?scan.alerts:0}
+function start(){
+ if($('#scanMode').value==='real'){
+  if(rfSocket&&rfSocket.readyState===WebSocket.OPEN){if(state==='idle')beginRealScan();else rfSend({type:'start'});return}
+  rfConnect();return;
+ }
+ const nums=HIST.map(r=>+String(r.id).slice(2));const nid=Math.max(3,...nums)+1;
+ scan={id:'S-'+String(nid).padStart(4,'0'),start:Date.now(),sw0:performance.now(),alerts:0,done:false};
+ state='sweeping';SG.forEach(s=>{s.found=false;s.first=null;s.p=s.p0});T.forEach(o=>{o.rev=false});H.fill(.1);V.fill(.1);wfClear();
+ LOG.length=0;pings=[];selSig=null;selTgt=null;lastEv=Date.now();
+ ev('','Demo scan '+scan.id+' started · simulated 400–500 MHz data');render();sigRows();trows();acard();kpi()}
+function stop(){if(state==='idle')return;if($('#scanMode').value==='real')rfSend({type:'stop'});const f=SG.filter(s=>s.found);
+ const rec={id:scan.id,start:scan.start,dur:Date.now()-scan.start,done:scan.done,sig:f.map(s=>({f:s.f,t:s.t,p:s.p,s:s.s})),tgt:T.filter(o=>o.rev).length,al:scan.alerts,noise:NF,snr:f.length?Math.round(Math.max(...f.map(s=>s.p))-NF):0,source:scan.real?'Real receiver':'Demo'};
+ HIST.unshift(rec);HIST=HIST.slice(0,50);store.set('sk-hist',HIST);selHist=rec.id;
+ ev('',`Scan ${rec.id} stopped · ${rec.sig.length} signals saved`);
+ state='idle';scan=null;SG.forEach(s=>{s.found=false;s.first=null});T.forEach(o=>{o.rev=false});pings=[];selSig=null;selTgt=null;
+ toast(`Scan ${rec.id} saved to History.`,'ok',{l:'View History',f:()=>{location.hash='history'}});
+ render();sigRows();trows();acard();kpi();histRender()}
+$('#rfConnect').onclick=rfConnect;
+$('#rfDisconnect').onclick=()=>{if(rfSocket){rfSend({type:'stop'});rfSocket.close();rfSocket=null}rfConnected=false;rfStatus('Disconnected','bad');if(state!=='idle')stop();$('#eng').textContent='Standby'};
+$('#scanMode').onchange=()=>{const real=$('#scanMode').value==='real';$('#rfBox').hidden=!real;if(state!=='idle')stop();render();if(real)rfStatus(rfConnected?'Connected · ready to scan':'Not connected · no real RF data available')};
+$$('[data-scan]').forEach(b=>b.onclick=()=>state==='idle'?start():stop());
+function tick(){if(state==='idle'||$('#scanMode').value==='real')return;const now=performance.now(),c=state==='sweeping'?Math.min(1,(now-scan.sw0)/sweepDur):1;let ch=false;
+ SG.forEach(s=>{if(!s.found&&(s.f-400)/100<=c){s.found=true;s.first=Date.now();ch=true;ev(s.s,`${s.f.toFixed(2)} MHz · ${s.t} · ${s.p} dBm`);if(s.s==='al')toast(`Unknown emitter at ${s.f.toFixed(2)} MHz, ${s.p} dBm`,'al')}});
+ T.forEach((o,i)=>{if(!o.rev&&c>=(i+1)/(T.length+1)){o.rev=true;ch=true;ev(KT[o.k],`Target ${o.id} · ${o.t} · ${o.r.toFixed(1)} km`)}});
+ if(state==='sweeping'&&c>=1){state='monitoring';scan.done=true;ev('ok',`Sweep complete · ${SG.filter(s=>s.found).length} signals · ${T.filter(o=>o.rev).length} targets`);render();toast('Sweep complete. Monitoring live.','ok')}
+ if(state==='monitoring'&&Date.now()-lastEv>6000){lastEv=Date.now();const f=SG.filter(s=>s.found),s=f[Math.floor(Math.random()*f.length)];if(s)ev(s.s,`${s.f.toFixed(2)} MHz · ${s.t} · ${s.p} dBm`)}
+ if(ch){sigRows();trows();acard()}}
+setInterval(tick,100);
+function kpi(){const run=state!=='idle',f=SG.filter(s=>s.found),c=state==='sweeping'?Math.min(1,(performance.now()-scan.sw0)/sweepDur):(run?1:0);
+ $('#k1').textContent=run?f.length:'—';$('#k1n').textContent=run?(state==='sweeping'?'Sweep '+Math.round(c*100)+'%':'Live'):'No scan running';$('#b1').style.width=run?(SG.length?f.length/SG.length*100:0)+'%':'0';
+ $('#k2').textContent=run?NF+' dBm':'—';$('#k2n').textContent=run?'Stable':'Waiting for scan';$('#b2').style.width=run?clamp((NF+110)*4,0,100)+'%':'0';
+ const snr=f.length?Math.round(Math.max(...f.map(s=>s.p))-NF):0;
+ $('#k3').textContent=run&&f.length?snr+' dB':'—';$('#k3n').textContent=run&&f.length?(snr>=30?'Excellent':'Fair'):'Waiting for scan';$('#b3').style.width=run&&f.length?clamp(snr,0,60)/60*100+'%':'0';
+ $('#k4n').textContent=$('#scanMode').value==='real'?(rfConnected?'Receiver connected':'Waiting for receiver'):(run?'Demo mode':'Standby');
+ $('#sd-el').textContent=run?fmtDur(Date.now()-scan.start):'—';$('#sd-cur').textContent=run?(400+c*100).toFixed(1)+' MHz':'—';$('#sdp').style.width=c*100+'%';
+ $('#sd-sig').textContent=f.length;$('#sd-al').textContent=scan?scan.alerts:0;acard()}
+setInterval(kpi,300);
+setInterval(()=>{if(state==='idle'||$('#scanMode').value==='real')return;SG.forEach(r=>{r.p=Math.round(clamp(r.p+(Math.random()-.5)*4,r.p0-8,r.p0+8));r.amp=clamp((r.p+98)/60*.95+.05,.12,1)});NF=-(95+Math.floor(Math.random()*5));sigRows()},1500);
+
+/* history */
+function histRender(){const list=HL();$('#hnote').hidden=HIST.length>0;
+ const sig=list.reduce((a,r)=>a+r.sig.length,0),al=list.reduce((a,r)=>a+r.al,0);
+ $('#hk').innerHTML=[['Scans',list.length],['Signals logged',sig],['Alerts sent',al],['Latest scan',fmtD(list[0].start)]].map(a=>`<div class="panel k"><span>${a[0]}</span><b style="${a[0]==='Latest scan'?'font-size:16px;line-height:1.7':''}">${esc(a[1])}</b></div>`).join('');
+ if(!list.find(r=>r.id===selHist))selHist=list[0].id;
+ $('#hb').innerHTML=list.map(r=>`<tr data-i="${r.id}" class="${selHist===r.id?'sel':''}"><td>${r.id}${r.ex?' <span class="tg ex">Example</span>':''}</td><td>${fmtD(r.start)}</td><td>${fmtDur(r.dur)}</td><td>${r.sig.length}</td><td>${r.tgt}</td><td>${r.al}</td><td><span class="tg ${r.done?'ok':'un'}">${r.done?'Complete':'Stopped early'}</span></td></tr>`).join('');
+ const r=list.find(x=>x.id===selHist);
+ $('#hd').innerHTML=`<dl class="dl"><dt>Scan</dt><dd>${r.id}</dd><dt>Source</dt><dd>${r.source|| (r.ex?'Example':'Demo')}</dd><dt>Started</dt><dd>${fmtD(r.start)}</dd><dt>Duration</dt><dd>${fmtDur(r.dur)}</dd><dt>Noise floor</dt><dd>${r.noise} dBm</dd><dt>Peak SNR</dt><dd>${r.snr} dB</dd><dt>Targets seen</dt><dd>${r.tgt}</dd><dt>Alerts sent</dt><dd>${r.al}</dd></dl><div class="tw" style="margin-top:12px"><table><thead><tr><th>MHz</th><th>Type</th><th>dBm</th><th>Status</th></tr></thead><tbody>${r.sig.map(s=>`<tr><td>${s.f.toFixed(2)}</td><td>${esc(s.t)}</td><td>${s.p}</td><td><span class="tg ${s.s}">${L[s.s]}</span></td></tr>`).join('')||'<tr><td class="empty" colspan="4">No signals were found in this scan.</td></tr>'}</tbody></table></div>`}
+$('#hb').onclick=e=>{const tr=e.target.closest('tr');if(tr&&tr.dataset.i){selHist=tr.dataset.i;histRender()}};
+let clrT=0;$('#clr').onclick=e=>{const b=e.currentTarget;if(!clrT){b.textContent='Click again to confirm';clrT=setTimeout(()=>{clrT=0;b.textContent='Clear my scans'},4000);return}clearTimeout(clrT);clrT=0;b.textContent='Clear my scans';HIST=[];store.set('sk-hist',HIST);selHist=null;histRender();toast('Your saved scans were cleared.','ok')};
+
+/* search */
+const SR=$('#sr'),Q=$('#q');let RES=[];
+function runSearch(){const q=Q.value.trim().toLowerCase(),sc=$('#sc').value;RES=[];if(!q){SR.hidden=true;return RES}
+ if(sc==='all'||sc==='sig')SG.filter(s=>s.found).forEach(s=>{if(`${s.f.toFixed(2)} ${s.t} ${L[s.s]} ${s.mod}`.toLowerCase().includes(q))RES.push({k:'Signal',a:`${s.f.toFixed(2)} MHz · ${s.t}`,b:`${s.p} dBm · ${L[s.s]}`,go(){selSig=s.f;location.hash='signals';sigRows()}})});
+ if(sc==='all'||sc==='tgt')T.filter(o=>o.rev).forEach(o=>{if(`${o.id} ${o.t} ${KN[o.k]}`.toLowerCase().includes(q))RES.push({k:'Target',a:`${o.id} · ${o.t}`,b:`${o.r.toFixed(1)} km · ${KN[o.k]}`,go(){selTgt=o.id;location.hash='radar';trows()}})});
+ if(sc==='all'||sc==='his')HL().forEach(h=>{if(`${h.id} ${fmtD(h.start)} ${h.sig.map(s=>s.f.toFixed(2)+' '+s.t).join(' ')}`.toLowerCase().includes(q))RES.push({k:'Scan',a:`${h.id} · ${fmtD(h.start)}`,b:`${h.sig.length} signals · ${h.al} alerts`,go(){selHist=h.id;location.hash='history';histRender()}})});
+ SR.innerHTML=RES.length?RES.slice(0,12).map((r,i)=>`<button type="button" data-i="${i}"><span class="kd">${r.k}</span><span>${esc(r.a)}</span><span class="b">${esc(r.b)}</span></button>`).join(''):`<p>No matches.${state==='idle'?' Signals and targets appear after you start a scan.':''}</p>`;
+ SR.hidden=false;return RES}
+Q.oninput=runSearch;Q.onfocus=runSearch;$('#sc').onchange=runSearch;
+SR.onmousedown=e=>{const b=e.target.closest('[data-i]');if(!b)return;e.preventDefault();RES[+b.dataset.i].go();SR.hidden=true};
+SR.onclick=e=>{const b=e.target.closest('[data-i]');if(b){RES[+b.dataset.i].go();SR.hidden=true}};
+$('#sf').onsubmit=e=>{e.preventDefault();const r=runSearch();if(r[0]){r[0].go();SR.hidden=true}};
+document.addEventListener('click',e=>{if(!e.target.closest('#sf'))SR.hidden=true});
+addEventListener('keydown',e=>{if(e.key==='Escape'){SR.hidden=true;$('#hw').hidden=true}});
+
+/* settings + modal */
+$('#swr').value=sweepDur/1000;$('#swv').textContent=sweepDur/1000;
+$('#swr').oninput=e=>{$('#swv').textContent=e.target.value;sweepDur=+e.target.value*1000;store.set('sk-sweep',+e.target.value)};
+const hwo=()=>{$('#hw').hidden=false;$('#hwx').focus()};$('#hwb').onclick=hwo;$('#hwb2').onclick=hwo;
+$('#hw').onclick=e=>{if(e.target.id==='hw'||e.target.id==='hwx')$('#hw').hidden=true};
+
+/* router */
+const PAGES=['dashboard','spectrum','signals','radar','history','config'];
+function refit(){if(cur==='dashboard'){g=fit(G);s1=fit(S1)}if(cur==='spectrum')s2=fit(S2);if(cur==='radar')RD=fit(RC)}
+function route(){let h=location.hash.slice(1);if(!PAGES.includes(h))h='dashboard';cur=h;
+ PAGES.forEach(p=>{$('#p-'+p).hidden=p!==h});$$('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.p===h));
+ refit();sigRows();trows();histRender();window.scrollTo(0,0)}
+addEventListener('hashchange',route);addEventListener('resize',refit);
+
+/* main loop */
+function loop(now){specUpdate(now);
+ if(cur==='dashboard'){drawGlobe(now);drawSpec(s1,now)}
+ if(cur==='spectrum')drawSpec(s2,now);
+ if(cur==='radar')drawRadar(now);
+ requestAnimationFrame(loop)}
+ev('','System ready · receivers on standby');LOG.pop();
+render();route();kpi();requestAnimationFrame(loop);
+</script>
+
+
+
+<button id="sky-ai-launcher" type="button" aria-label="Open SKYTHRON AI assistant" aria-expanded="false">
+  <svg class="sky-ai-robot" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="skyBotMetal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#efffff"/><stop offset=".42" stop-color="#65cfff"/><stop offset="1" stop-color="#1261bb"/></linearGradient><linearGradient id="skyBotGlass"><stop stop-color="#06152f"/><stop offset="1" stop-color="#0b3f75"/></linearGradient></defs><path d="M50 8v9" stroke="#9cf7ff" stroke-width="3" stroke-linecap="round"/><circle cx="50" cy="6" r="4" fill="#8ff5ff"/><rect x="20" y="22" width="60" height="47" rx="17" fill="url(#skyBotMetal)" stroke="#baf5ff" stroke-width="2"/><rect x="27" y="31" width="46" height="27" rx="11" fill="url(#skyBotGlass)" stroke="#53cfff"/><ellipse cx="39" cy="44" rx="5" ry="7" fill="#35eaff"/><ellipse cx="61" cy="44" rx="5" ry="7" fill="#35eaff"/><path d="M31 72h38l7 13H24z" fill="url(#skyBotMetal)" stroke="#8de7ff"/><path d="M39 77v9m22-9v9" stroke="#164c88" stroke-width="4" stroke-linecap="round"/><circle cx="16" cy="44" r="6" fill="#2689db" stroke="#9cecff"/><circle cx="84" cy="44" r="6" fill="#2689db" stroke="#9cecff"/></svg><i class="sky-ai-pulse"></i>
+</button>
+<section id="sky-ai-window" aria-label="SKYTHRON AI chat" aria-hidden="true">
+  <header class="sky-ai-head">
+    <div class="sky-ai-avatar"><svg class="sky-ai-robot" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="skyHeadMetal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f4ffff"/><stop offset=".5" stop-color="#65cfff"/><stop offset="1" stop-color="#1261bb"/></linearGradient></defs><path d="M50 8v10" stroke="#9cf7ff" stroke-width="3"/><circle cx="50" cy="6" r="4" fill="#8ff5ff"/><rect x="17" y="21" width="66" height="50" rx="18" fill="url(#skyHeadMetal)" stroke="#baf5ff" stroke-width="2"/><rect x="25" y="30" width="50" height="30" rx="12" fill="#061a39" stroke="#53cfff"/><ellipse cx="39" cy="45" rx="5" ry="7" fill="#35eaff"/><ellipse cx="61" cy="45" rx="5" ry="7" fill="#35eaff"/><path d="M34 75h32l8 14H26z" fill="url(#skyHeadMetal)" stroke="#8de7ff"/><circle cx="13" cy="45" r="6" fill="#2689db" stroke="#9cecff"/><circle cx="87" cy="45" r="6" fill="#2689db" stroke="#9cecff"/></svg></div>
+    <div class="sky-ai-headcopy"><strong>SKYTHRON AI</strong><small>PROJECT & RF ASSISTANT</small></div>
+    <button class="sky-ai-iconbtn" id="sky-ai-clear" type="button" title="Clear conversation" aria-label="Clear conversation">↻</button>
+    <button class="sky-ai-iconbtn" id="sky-ai-close" type="button" title="Close chat" aria-label="Close chat">×</button>
+  </header>
+  <div id="sky-ai-messages" role="log" aria-live="polite">
+    <div class="sky-ai-msg bot">Welcome to SKYTHRON AI. I'm your project assistant. Ask me anything about the SKYTHRON website, its features, RF scanning, signal analysis, Demo Mode, Real Mode, or the hardware needed to make real measurements.</div>
+  </div>
+  <div class="sky-ai-suggestions" id="sky-ai-suggestions">
+    <button type="button">How does Real Scan Mode work?</button>
+    <button type="button">What does the waterfall show?</button>
+    <button type="button">Can this detect a real drone?</button>
+  </div>
+  <form class="sky-ai-compose" id="sky-ai-form">
+    <textarea id="sky-ai-input" rows="1" maxlength="2000" placeholder="Message SKYTHRON AI..." aria-label="Message SKYTHRON AI"></textarea>
+    <button id="sky-ai-send" type="submit" aria-label="Send message">➤</button>
+  </form>
+  <div class="sky-ai-foot">AI can make mistakes. Verify important RF measurements independently.</div>
+</section>
+
+
+<script>
+/* SKYTHRON AI chat client — talks only to the secure /api/chat endpoint */
+(function(){
+  const launcher=document.getElementById('sky-ai-launcher');
+  const win=document.getElementById('sky-ai-window');
+  const messagesEl=document.getElementById('sky-ai-messages');
+  const form=document.getElementById('sky-ai-form');
+  const input=document.getElementById('sky-ai-input');
+  const send=document.getElementById('sky-ai-send');
+  const close=document.getElementById('sky-ai-close');
+  const clear=document.getElementById('sky-ai-clear');
+  const suggestions=document.getElementById('sky-ai-suggestions');
+  if(!launcher||!win||!form)return;
+  let history=[];
+  let busy=false;
+
+  function openChat(open){
+    win.classList.toggle('sky-ai-open',open);
+    win.setAttribute('aria-hidden',String(!open));
+    launcher.setAttribute('aria-expanded',String(open));
+    if(open)setTimeout(()=>input.focus(),80);
+  }
+  function addMessage(text,who,extra){
+    const el=document.createElement('div');
+    el.className='sky-ai-msg '+who+(extra?' '+extra:'');
+    el.textContent=text;
+    messagesEl.appendChild(el);
+    messagesEl.scrollTop=messagesEl.scrollHeight;
+    return el;
+  }
+  function setBusy(value){
+    busy=value;send.disabled=value;input.disabled=value;
+    send.textContent=value?'…':'➤';
+  }
+  async function ask(question){
+    const q=String(question||'').trim();
+    if(!q||busy)return;
+    suggestions.style.display='none';
+    addMessage(q,'user');
+    history.push({role:'user',content:q});
+    input.value='';input.style.height='auto';setBusy(true);
+    const typing=addMessage('SKYTHRON AI is thinking…','bot');
+    try{
+      const res=await fetch('/api/chat',{
+        method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({messages:history.slice(-12)})
+      });
+      const data=await res.json().catch(()=>({}));
+      if(!res.ok)throw new Error(data.error||'The AI service could not respond. Check the Vercel API setup.');
+      const answer=String(data.reply||'I could not generate a reply. Please try again.');
+      typing.remove();addMessage(answer,'bot');history.push({role:'assistant',content:answer});
+      if(history.length>20)history=history.slice(-20);
+    }catch(err){
+      typing.remove();addMessage(err.message||'Connection error. Please try again.','bot','error');
+      history.pop();
+    }finally{setBusy(false);input.focus()}
+  }
+  launcher.addEventListener('click',()=>openChat(!win.classList.contains('sky-ai-open')));
+  close.addEventListener('click',()=>openChat(false));
+  clear.addEventListener('click',()=>{
+    history=[];messagesEl.innerHTML='';
+    addMessage('Conversation cleared. What would you like to know about SKYTHRON?','bot');
+    suggestions.style.display='flex';
+  });
+  form.addEventListener('submit',e=>{e.preventDefault();ask(input.value)});
+  input.addEventListener('input',()=>{input.style.height='auto';input.style.height=Math.min(input.scrollHeight,110)+'px'});
+  input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();form.requestSubmit()}});
+  suggestions.addEventListener('click',e=>{const b=e.target.closest('button');if(b)ask(b.textContent)});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')openChat(false)});
+})();
+</script>
+
+</body></html>
